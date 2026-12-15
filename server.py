@@ -16,11 +16,11 @@ class RsaDemoHandler(SimpleHTTPRequestHandler):
     """Phục vụ tệp giao diện và các API JSON cho thao tác RSA."""
 
     def __init__(self, *args, **kwargs):
-        """Khởi tạo handler với thư mục gốc của dự án làm web root."""
+        """Nhiệm vụ: khởi tạo handler và chọn thư mục dự án làm nơi phục vụ giao diện web."""
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
     def _send_json(self, status, payload):
-        """Gửi phản hồi JSON kèm mã trạng thái HTTP."""
+        """Nhiệm vụ: đóng gói dữ liệu thành JSON và gửi về trình duyệt cùng HTTP status."""
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -29,7 +29,7 @@ class RsaDemoHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
-        """Xử lý yêu cầu tạo khóa, mã hóa hoặc giải mã RSA."""
+        """Nhiệm vụ: định tuyến API POST đến chức năng tạo khóa, mã hóa hoặc giải mã."""
         route = urlparse(self.path).path
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -49,7 +49,7 @@ class RsaDemoHandler(SimpleHTTPRequestHandler):
 
 
 def run_server():
-    """Khởi chạy máy chủ demo tại địa chỉ loopback."""
+    """Nhiệm vụ: mở máy chủ HTTP cục bộ để trình duyệt dùng được giao diện và API RSA."""
     server = ThreadingHTTPServer((HOST, PORT), RsaDemoHandler)
     print(f"RSA demo đang chạy tại http://{HOST}:{PORT}")
     print("Dừng máy chủ bằng Ctrl+C.")

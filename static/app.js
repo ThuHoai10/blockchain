@@ -2,7 +2,7 @@
 let currentKeys = null;
 let currentCipher = null;
 
-/* Gửi JSON tới API cục bộ và trả về dữ liệu hoặc lỗi dễ đọc. */
+/* Nhiệm vụ: gửi JSON tới API cục bộ, đọc kết quả và báo lỗi khi yêu cầu thất bại. */
 async function api(path, body) {
   const response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await response.json();
@@ -10,20 +10,20 @@ async function api(path, body) {
   return data;
 }
 
-/* Đưa nút về trạng thái thường sau khi tác vụ bất đồng bộ kết thúc. */
+/* Nhiệm vụ: khóa nút khi đang xử lý và khôi phục nhãn/nút sau khi hoàn tất. */
 function setBusy(button, busy, label) {
   button.disabled = busy;
   button.dataset.label ||= button.textContent;
   button.textContent = busy ? label : button.dataset.label;
 }
 
-/* Hiển thị trạng thái khóa ở thanh tiêu đề của bảng điều khiển. */
+/* Nhiệm vụ: cập nhật thông báo và đèn trạng thái trên giao diện. */
 function setStatus(text, active = false) {
   document.getElementById("status-text").textContent = text;
   document.getElementById("status-dot").classList.toggle("active", active);
 }
 
-/* Sinh khóa RSA và cập nhật các trường khóa trên giao diện. */
+/* Nhiệm vụ: yêu cầu server sinh khóa RSA rồi hiển thị khóa và trạng thái lên giao diện. */
 async function generateKeys() {
   const button = document.getElementById("generate");
   setBusy(button, true, "Đang sinh số nguyên tố...");
@@ -46,7 +46,7 @@ async function generateKeys() {
   finally { setBusy(button, false); }
 }
 
-/* Mã hóa thông điệp hiện tại bằng khóa công khai vừa sinh. */
+/* Nhiệm vụ: gửi thông điệp cùng khóa công khai để mã hóa, sau đó hiển thị bản mã. */
 async function encryptMessage() {
   if (!currentKeys) return;
   const button = document.getElementById("encrypt");
@@ -61,7 +61,7 @@ async function encryptMessage() {
   finally { setBusy(button, false); }
 }
 
-/* Giải mã bản mã đang lưu bằng khóa riêng. */
+/* Nhiệm vụ: gửi bản mã cùng khóa riêng để giải mã và hiện lại thông điệp gốc. */
 async function decryptMessage() {
   if (!currentKeys || !currentCipher) return;
   const button = document.getElementById("decrypt");
@@ -74,7 +74,7 @@ async function decryptMessage() {
   finally { setBusy(button, false); }
 }
 
-/* Sao chép cặp khóa đang chọn vào clipboard. */
+/* Nhiệm vụ: chép khóa công khai hoặc khóa riêng đang hiển thị vào clipboard. */
 async function copyKey(kind) {
   if (!currentKeys) return;
   const key = kind === "public" ? currentKeys.public_key : currentKeys.private_key;
@@ -82,6 +82,7 @@ async function copyKey(kind) {
   setStatus(`Đã sao chép khóa ${kind === "public" ? "công khai" : "riêng"}`, true);
 }
 
+/* Nhiệm vụ: nối các nút giao diện với hàm tạo khóa, mã hóa, giải mã và sao chép. */
 document.getElementById("generate").addEventListener("click", generateKeys);
 document.getElementById("encrypt").addEventListener("click", encryptMessage);
 document.getElementById("decrypt").addEventListener("click", decryptMessage);

@@ -4,7 +4,7 @@ import secrets
 
 
 def mod_pow(base, exponent, modulus):
-    """Tính base^exponent mod modulus bằng thuật toán bình phương và nhân."""
+    """Nhiệm vụ: tính base^exponent mod modulus hiệu quả bằng bình phương và nhân."""
     result = 1
     base %= modulus
     while exponent > 0:
@@ -16,14 +16,14 @@ def mod_pow(base, exponent, modulus):
 
 
 def gcd(a, b):
-    """Tính ước chung lớn nhất bằng thuật toán Euclid."""
+    """Nhiệm vụ: tính ước chung lớn nhất; dùng để kiểm tra e và phi(n) nguyên tố cùng nhau."""
     while b:
         a, b = b, a % b
     return abs(a)
 
 
 def extended_gcd(a, b):
-    """Trả về (g, x, y) sao cho ax + by = g = gcd(a, b)."""
+    """Nhiệm vụ: tìm hệ số Bézout x, y để hỗ trợ tính nghịch đảo modulo."""
     if b == 0:
         return a, 1, 0
     g, x1, y1 = extended_gcd(b, a % b)
@@ -31,7 +31,7 @@ def extended_gcd(a, b):
 
 
 def modular_inverse(a, modulus):
-    """Tìm nghịch đảo modulo của a; báo lỗi nếu nghịch đảo không tồn tại."""
+    """Nhiệm vụ: tìm a⁻¹ mod modulus bằng Euclid mở rộng để tính số mũ bí mật d."""
     g, x, _ = extended_gcd(a, modulus)
     if g != 1:
         raise ValueError("Không tồn tại nghịch đảo modulo.")
@@ -39,7 +39,7 @@ def modular_inverse(a, modulus):
 
 
 def is_probable_prime(number, rounds=32):
-    """Kiểm tra nguyên tố xác suất bằng sàng chia nhỏ và Miller–Rabin."""
+    """Nhiệm vụ chính: lọc hợp số nhỏ rồi dùng Miller–Rabin kiểm tra nguyên tố xác suất."""
     if number < 2:
         return False
     small_primes = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
@@ -69,7 +69,7 @@ def is_probable_prime(number, rounds=32):
 
 
 def generate_prime(bit_length):
-    """Sinh số nguyên tố xác suất có đúng số bit được chỉ định."""
+    """Nhiệm vụ chính: sinh ứng viên đúng bit, đảm bảo số lẻ rồi kiểm tra đến khi gặp số nguyên tố."""
     if bit_length < 16:
         raise ValueError("Độ dài số nguyên tố phải từ 16 bit trở lên.")
     while True:
@@ -80,7 +80,7 @@ def generate_prime(bit_length):
 
 
 def generate_rsa_keypair(key_bits=512):
-    """Sinh cặp khóa RSA; trả về khóa công khai, khóa riêng và thông tin học tập."""
+    """Nhiệm vụ: gọi bộ sinh p, q rồi tính n, phi(n), e, d và đóng gói hai khóa RSA."""
     if key_bits not in (512, 768, 1024, 2048):
         raise ValueError("Chọn độ dài khóa 512, 768, 1024 hoặc 2048 bit.")
     e = 65537
@@ -105,7 +105,7 @@ def generate_rsa_keypair(key_bits=512):
 
 
 def encrypt_text(message, public_key):
-    """Mã hóa UTF-8 theo từng byte bằng phép RSA cơ bản (không padding)."""
+    """Nhiệm vụ: chuyển thông điệp UTF-8 thành byte và mã hóa từng byte bằng khóa công khai."""
     if not message:
         raise ValueError("Thông điệp không được để trống.")
     n, e = int(public_key["n"]), int(public_key["e"])
@@ -115,7 +115,7 @@ def encrypt_text(message, public_key):
 
 
 def decrypt_text(ciphertext, private_key):
-    """Giải mã danh sách số RSA thành chuỗi UTF-8."""
+    """Nhiệm vụ: giải mã từng số bằng khóa riêng, ghép byte và khôi phục chuỗi UTF-8."""
     if not ciphertext:
         raise ValueError("Bản mã không được để trống.")
     n, d = int(private_key["n"]), int(private_key["d"])
