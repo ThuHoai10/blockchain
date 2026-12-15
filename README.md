@@ -10,6 +10,8 @@ Yêu cầu Python 3.9 trở lên. Từ thư mục dự án, chạy:
 python server.py
 ```
 
+Nếu terminal Windows báo lỗi mã hóa khi in tiếng Việt, chạy `$env:PYTHONUTF8='1'` trước lệnh trên.
+
 Mở http://127.0.0.1:8000 trên trình duyệt. Dừng bằng `Ctrl+C`.
 
 ## Thuật toán tự cài đặt
@@ -22,6 +24,33 @@ Mở http://127.0.0.1:8000 trên trình duyệt. Dừng bằng `Ctrl+C`.
 
 `secrets` chỉ cung cấp bit ngẫu nhiên; chương trình không dùng thư viện mật mã hay thư viện RSA có sẵn. HTTP server, JSON và giao diện dùng thư viện chuẩn/trình duyệt.
 
-## Lưu ý
+## Phần TV4 — Dương Văn Hưng
+
+- `modules/modular_arithmetic.py`: `mod_pow`, bình phương và nhân; thời gian O(log exponent), giảm modulo mỗi bước.
+- `modules/rsa_crypto.py`: `encrypt_text` và `decrypt_text`, RSA theo byte UTF-8.
+- `rsa_core.py` tiếp tục cung cấp các import cũ; Miller–Rabin và RSA dùng chung `mod_pow`.
+- Khóa là dictionary chứa `n`, `e` hoặc `d` dạng chuỗi số thập phân. Bản mã là danh sách chuỗi số thập phân, mỗi số trong `[0, n)`. Giải mã cũng nhận phần tử số nguyên.
+- Thông điệp/bản mã rỗng bị từ chối như demo ban đầu. Bản mã sai định dạng, ngoài miền, byte không hợp lệ hoặc UTF-8 lỗi đều báo `ValueError` (API trả HTTP 400).
+- Giữ `server.py` và HTML/JavaScript theo demo hiện có, dù tài liệu đề xuất Streamlit. Không cần cài Streamlit.
+- Kết quả được so sánh với thông điệp tại lúc mã hóa. Sinh khóa mới xóa bản mã/kết quả cũ; các thao tác không chạy chồng nhau.
+
+Chạy kiểm thử Python (thư viện chuẩn, cổng 8000 cần đang trống):
+
+```powershell
+python -m unittest discover -v
+```
+
+Kiểm thử logic giao diện với Node.js, không cần package ngoài:
+
+```powershell
+node --test tests/test_ui.js
+```
+
+Test Python chạy `server.py` qua subprocess và kiểm tra API sinh khóa → mã hóa → giải mã.
+Test JavaScript dùng DOM/fetch giả lập, không phải kiểm thử thao tác trên trình duyệt.
+Để kiểm tra thủ công: chạy demo, sinh khóa, mã hóa “Xin chào Hưng!”, sửa ô nhập rồi giải mã;
+kết quả vẫn báo “Khớp với thông điệp ban đầu”. Sinh khóa lần nữa phải xóa kết quả và khóa nút giải mã.
+
+## Giới hạn bảo mật
 
 Đây là bản demo giáo dục. RSA textbook theo từng byte không có padding, không có xác thực và không an toàn cho dữ liệu thực tế. Khóa riêng cùng p, q được trình bày để phục vụ học tập. Không tái sử dụng khóa của demo.
