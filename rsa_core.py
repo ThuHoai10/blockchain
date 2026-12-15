@@ -2,17 +2,9 @@
 
 import secrets
 
-
-def mod_pow(base, exponent, modulus):
-    """Nhiệm vụ: tính base^exponent mod modulus hiệu quả bằng bình phương và nhân."""
-    result = 1
-    base %= modulus
-    while exponent > 0:
-        if exponent & 1:
-            result = (result * base) % modulus
-        exponent >>= 1
-        base = (base * base) % modulus
-    return result
+# Giữ tương thích các đường import cũ, chỉ có một bản cài đặt.
+from modules.modular_arithmetic import mod_pow
+from modules.rsa_crypto import encrypt_text, decrypt_text
 
 
 def gcd(a, b):
@@ -102,30 +94,3 @@ def generate_rsa_keypair(key_bits=512):
         "private_key": {"d": str(d), "n": str(n)},
         "details": {"p": str(p), "q": str(q), "phi": str(phi), "bits": key_bits},
     }
-
-
-def encrypt_text(message, public_key):
-    """Nhiệm vụ: chuyển thông điệp UTF-8 thành byte và mã hóa từng byte bằng khóa công khai."""
-    if not message:
-        raise ValueError("Thông điệp không được để trống.")
-    n, e = int(public_key["n"]), int(public_key["e"])
-    if n <= 255:
-        raise ValueError("Modulus n quá nhỏ để mã hóa byte.")
-    return [str(mod_pow(byte, e, n)) for byte in message.encode("utf-8")]
-
-
-def decrypt_text(ciphertext, private_key):
-    """Nhiệm vụ: giải mã từng số bằng khóa riêng, ghép byte và khôi phục chuỗi UTF-8."""
-    if not ciphertext:
-        raise ValueError("Bản mã không được để trống.")
-    n, d = int(private_key["n"]), int(private_key["d"])
-    decoded = bytearray()
-    for item in ciphertext:
-        value = mod_pow(int(item), d, n)
-        if value > 255:
-            raise ValueError("Bản mã không hợp lệ cho định dạng byte của demo.")
-        decoded.append(value)
-    try:
-        return decoded.decode("utf-8")
-    except UnicodeDecodeError as error:
-        raise ValueError("Bản mã không giải mã thành UTF-8 hợp lệ.") from error
