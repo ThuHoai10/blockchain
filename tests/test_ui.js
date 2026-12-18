@@ -9,13 +9,17 @@ function setup() {
   const element = id => {
     if (!elements.has(id)) elements.set(id, {
       value: id === "bits" ? "512" : "Xin chào Hưng!", textContent: "", disabled: false,
-      dataset: {}, style: {}, classList: { toggle() {}, remove() {}, add() {} }, addEventListener() {},
+      dataset: {}, style: {}, hidden: false, attributes: {},
+      classList: { toggle() {}, remove() {}, add() {} }, addEventListener() {},
+      setAttribute(name, value) { this.attributes[name] = value; },
+      getAttribute(name) { return this.attributes[name]; },
     });
     return elements.get(id);
   };
   const requests = [];
   const replies = [];
   const context = vm.createContext({
+    TextEncoder,
     navigator: { clipboard: { writeText: async () => {} } },
     document: { getElementById: element, querySelectorAll: () => [] },
     fetch: async (path, options) => {
@@ -40,10 +44,10 @@ test("So sánh với thông điệp đã mã hóa dù ô nhập thay đổi, và
   element("message").value = "Đã sửa";
   replies.push({ message: "Xin chào Hưng!" });
   await context.decryptMessage();
-  assert.equal(element("match-result").textContent, "Khớp với thông điệp ban đầu");
+  assert.equal(element("match-result").textContent, "✓ Thông điệp khôi phục khớp với thông điệp ban đầu.");
   replies.push({ message: "Khác" });
   await context.decryptMessage();
-  assert.equal(element("match-result").textContent, "Không khớp");
+  assert.equal(element("match-result").textContent, "! Không khớp với thông điệp ban đầu.");
   replies.push(keys);
   await context.generateKeys();
   assert.equal(element("match-result").textContent, "");
@@ -67,7 +71,7 @@ test("Khóa thao tác đồng thời và chụp thông điệp trước khi ch�
   await pending;
   replies.push({ message: "Xin chào Hưng!" });
   await context.decryptMessage();
-  assert.equal(element("match-result").textContent, "Khớp với thông điệp ban đầu");
+  assert.equal(element("match-result").textContent, "✓ Thông điệp khôi phục khớp với thông điệp ban đầu.");
 });
 
 test("Lỗi sinh khóa và mã hóa không để lại bản mã cũ có thể giải mã", async () => {
@@ -177,4 +181,77 @@ test("Clipboard bị từ chối được báo lỗi thay vì phát sinh promise
   context.navigator.clipboard.writeText = async () => { throw new Error("Denied"); };
   await context.copyKey("private");
   assert.match(element("status-text").textContent, /Không thể sao chép/);
+});
+
+test("Bộ đếm khi nhập phân biệt code point và byte UTF-8, không đổi metrics lần mã hóa", async () => {
+  const { context, element, replies, keys } = setup();
+  element("message").value = "A😀\n";
+  context.updateInputCount();
+  assert.equal(element("input-count").textContent, "3 ký tự Unicode · 6 byte UTF-8");
+  replies.push(keys);
+  await context.generateKeys();
+  replies.push({ ciphertext: ["1"], metrics: { character_count: 3, utf8_byte_count: 6, ciphertext_count: 6, encryption_time_ms: 1 } });
+  await context.encryptMessage();
+  element("message").value = "Đã sửa";
+  context.updateInputCount();
+  assert.equal(element("metric-characters").textContent, "3");
+  assert.equal(element("metric-bytes").textContent, "6");
+  assert.equal(element("input-count").textContent, "6 ký tự Unicode · 10 byte UTF-8");
+});
+
+test("Ẩn/hiện khóa giữ nguyên giá trị và thu gọn lại khi sinh khóa mới", async () => {
+  const { context, element, replies, keys } = setup();
+  assert.equal(element("toggle-private").disabled, true);
+  assert.equal(element("private-values").hidden, true);
+  replies.push(keys);
+  await context.generateKeys();
+  assert.equal(element("private-values").hidden, true);
+  context.togglePrivateKey();
+  assert.equal(element("private-values").hidden, false);
+  assert.equal(element("toggle-private").getAttribute("aria-expanded"), "true");
+  assert.equal(element("private-d").textContent, keys.private_key.d);
+  context.togglePrivateKey();
+  assert.equal(element("private-values").hidden, true);
+  replies.push(keys);
+  await context.generateKeys();
+  assert.equal(element("toggle-private").getAttribute("aria-expanded"), "false");
+});
+
+test("Mở rộng bản mã không thay đổi nội dung, được reset khi mã hóa lại", async () => {
+  const { context, element, replies, keys } = setup();
+  assert.equal(element("toggle-cipher").disabled, true);
+  replies.push(keys);
+  await context.generateKeys();
+  replies.push({ ciphertext: ["2790", "123"] });
+  await context.encryptMessage();
+  const content = element("ciphertext").textContent;
+  context.toggleCiphertext();
+  assert.equal(element("toggle-cipher").getAttribute("aria-expanded"), "true");
+  assert.equal(element("ciphertext").textContent, content);
+  context.toggleCiphertext();
+  assert.equal(element("toggle-cipher").getAttribute("aria-expanded"), "false");
+  replies.push(() => { throw new Error("Lỗi mạng"); });
+  await context.encryptMessage();
+  assert.equal(element("toggle-cipher").disabled, true);
+  assert.equal(element("operation-status").dataset.state, "error");
+  assert.match(element("status-text").textContent, /Không thể kết nối/);
+});
+
+test("Không khớp được cảnh báo, không báo thành công; xóa cả kết quả đối chiếu trong bảng", async () => {
+  const { context, element, replies, keys } = setup();
+  replies.push(keys);
+  await context.generateKeys();
+  replies.push({ ciphertext: ["2790"] });
+  await context.encryptMessage();
+  replies.push({ message: "Sai nội dung" });
+  await context.decryptMessage();
+  assert.equal(element("match-result").dataset.state, "warning");
+  assert.equal(element("metric-match").textContent, "! Không khớp");
+  assert.equal(element("operation-status").dataset.state, "warning");
+  assert.match(element("status-text").textContent, /không khớp/);
+  replies.push(keys);
+  await context.generateKeys();
+  assert.equal(element("metric-match").textContent, "Chưa đối chiếu");
+  assert.equal(element("match-result").dataset.state, "idle");
+  assert.equal(element("generate").getAttribute("aria-busy"), "false");
 });
