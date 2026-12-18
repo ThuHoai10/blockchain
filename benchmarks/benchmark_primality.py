@@ -13,54 +13,28 @@ import platform
 import random
 import statistics
 import sys
-import time
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from modules.primality_test import (
-    SMALL_PRIMES,
     is_probable_prime,
     miller_rabin_detailed,
 )
 from modules.prime_generation import generate_prime_optimized
+from benchmarks.benchmark_prime_generation import (
+    _measure_ns,
+    run_exp4_small_prime_sieve,
+)
 
 OUT_DIR = ROOT / "docs" / "benchmarks"
 RUNS = 31
 
 
-def _measure_ns(func, runs=RUNS):
-    """Đo một hàm `runs` lần bằng perf_counter_ns() và trả về thống kê theo ms."""
-    samples_ns = []
-    for _ in range(runs):
-        t0 = time.perf_counter_ns()
-        func()
-        samples_ns.append(time.perf_counter_ns() - t0)
-    samples_ms = [ns / 1_000_000 for ns in samples_ns]
-    return {
-        "runs": runs,
-        "median_ms": round(statistics.median(samples_ms), 4),
-        "mean_ms": round(statistics.mean(samples_ms), 4),
-        "min_ms": round(min(samples_ms), 4),
-        "max_ms": round(max(samples_ms), 4),
-    }
-
-
 def _make_fixed_prime(bit_length):
     """Sinh một số nguyên tố chắc chắn có đúng `bit_length` bit."""
     return generate_prime_optimized(bit_length, rounds=40)
-
-
-def _make_odd_random_candidates(bit_length, count, seed):
-    """Sinh tập cố định các ứng viên lẻ đúng `bit_length` bit để so sánh công bằng."""
-    rng = random.Random(seed)
-    candidates = []
-    high_bit = 1 << (bit_length - 1)
-    for _ in range(count):
-        c = rng.getrandbits(bit_length) | high_bit | 1
-        candidates.append(c)
-    return candidates
 
 
 def run_exp1_rounds_statistics():
@@ -198,40 +172,6 @@ def run_exp3_rounds_k(primes_by_bits):
                 "max_error_formula": f"4^(-{k})",
                 "max_error_sci": f"{error_bound:.2e}",
             })
-    return rows
-
-
-def run_exp4_small_prime_sieve():
-    """Thí nghiệm 4: So sánh có/không có sàng số nguyên tố nhỏ (<= 97) trên tập 100 ứng viên lẻ."""
-    rows = []
-    batch_size = 100
-    for bits in (256, 512, 1024):
-        print(f"  [Exp4] Đang so sánh có/không sàng ở {bits} bit ({batch_size} ứng viên x 31 lần)...", flush=True)
-        candidates = _make_odd_random_candidates(bits, batch_size, seed=5000 + bits)
-
-        filtered_count = sum(
-            1 for c in candidates if any(c % p == 0 and c != p for p in SMALL_PRIMES)
-        )
-        filtered_pct = round(100.0 * filtered_count / batch_size, 2)
-
-        def _check_batch(use_sieve):
-            for c in candidates:
-                is_probable_prime(c, k=40, use_small_primes=use_sieve)
-
-        no_sieve = _measure_ns(lambda: _check_batch(False), runs=RUNS)
-        with_sieve = _measure_ns(lambda: _check_batch(True), runs=RUNS)
-        speedup = round(no_sieve["median_ms"] / with_sieve["median_ms"], 2) if with_sieve["median_ms"] > 0 else 0.0
-
-        rows.append({
-            "bits": bits,
-            "candidates": batch_size,
-            "runs": RUNS,
-            "filtered_by_sieve": filtered_count,
-            "filtered_pct": filtered_pct,
-            "no_sieve_median_ms": no_sieve["median_ms"],
-            "with_sieve_median_ms": with_sieve["median_ms"],
-            "speedup_x": speedup,
-        })
     return rows
 
 

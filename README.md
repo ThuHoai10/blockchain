@@ -28,7 +28,8 @@ Mở http://127.0.0.1:8000 trên trình duyệt. Dừng bằng `Ctrl+C`.
 
 - Website gọi `rsa_core.generate_prime()`, hàm này chuyển thẳng tới bộ sinh tối ưu trong `modules/prime_generation.py`.
 - Bản cơ bản được lưu riêng ở `tests/reference_prime.py`, chỉ dùng làm đối chứng; server không import bản này.
-- Benchmark chạy ngoại tuyến, không thêm chức năng đo đạc vào website. Công cụ ghi thời gian trung bình, trung vị và số ứng viên trung bình.
+- Benchmark chạy ngoại tuyến, không thêm chức năng đo đạc vào website. `benchmarks/benchmark_prime_generation.py` so sánh thời gian và số ứng viên; thí nghiệm sàng số nhỏ dùng cùng tập đầu vào để đo bật/tắt bộ lọc.
+- `benchmarks/benchmark_primality.py` gọi thí nghiệm sàng dùng chung để tổng hợp các kết quả thực nghiệm.
 
 Chạy benchmark với số nguyên tố 256 bit, mỗi phiên bản 100 lần để giảm nhiễu ngẫu nhiên:
 
