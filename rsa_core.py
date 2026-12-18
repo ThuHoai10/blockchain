@@ -1,11 +1,14 @@
-"""Các thuật toán số học và RSA tự cài đặt phục vụ mục đích học tập."""
-
-import secrets
+"""Lõi RSA và các hàm tương thích cho ứng dụng demo."""
 
 # Giữ tương thích các đường import cũ, chỉ có một bản cài đặt.
 from modules.modular_arithmetic import mod_pow
+from modules.prime_generation import (
+    generate_prime_optimized,
+    is_probable_prime_optimized,
+)
 from modules.rsa_crypto import encrypt_text, decrypt_text
 from modules.rsa_keygen import benchmark_keygen, generate_rsa_keypair, validate_rsa_keypair
+
 
 def gcd(a, b):
     """Nhiệm vụ: tính ước chung lớn nhất; dùng để kiểm tra e và phi(n) nguyên tố cùng nhau."""
@@ -31,41 +34,10 @@ def modular_inverse(a, modulus):
 
 
 def is_probable_prime(number, rounds=32):
-    """Nhiệm vụ chính: lọc hợp số nhỏ rồi dùng Miller–Rabin kiểm tra nguyên tố xác suất."""
-    if number < 2:
-        return False
-    small_primes = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
-    for prime in small_primes:
-        if number == prime:
-            return True
-        if number % prime == 0:
-            return False
-    # Viết number - 1 = d * 2^s với d lẻ.
-    d = number - 1
-    s = 0
-    while d % 2 == 0:
-        d //= 2
-        s += 1
-    for _ in range(rounds):
-        witness = secrets.randbelow(number - 3) + 2
-        value = mod_pow(witness, d, number)
-        if value in (1, number - 1):
-            continue
-        for _ in range(s - 1):
-            value = (value * value) % number
-            if value == number - 1:
-                break
-        else:
-            return False
-    return True
+    """Nhiệm vụ: giữ API cũ và dùng bộ kiểm tra Miller–Rabin tối ưu."""
+    return is_probable_prime_optimized(number, rounds, pow_function=mod_pow)
 
 
 def generate_prime(bit_length):
-    """Nhiệm vụ chính: sinh ứng viên đúng bit, đảm bảo số lẻ rồi kiểm tra đến khi gặp số nguyên tố."""
-    if bit_length < 16:
-        raise ValueError("Độ dài số nguyên tố phải từ 16 bit trở lên.")
-    while True:
-        candidate = secrets.randbits(bit_length)
-        candidate |= (1 << (bit_length - 1)) | 1
-        if is_probable_prime(candidate):
-            return candidate
+    """Nhiệm vụ chính: dùng duy nhất bộ sinh số nguyên tố tối ưu cho ứng dụng."""
+    return generate_prime_optimized(bit_length)
