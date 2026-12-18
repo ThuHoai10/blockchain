@@ -1,4 +1,6 @@
 import unittest
+import ast
+from pathlib import Path
 from unittest.mock import patch
 
 import rsa_core
@@ -83,6 +85,48 @@ class CryptoTests(unittest.TestCase):
         self.assertEqual(int(keys["public_key"]["n"]).bit_length(), 512)
         cipher = encrypt_text(message, keys["public_key"])
         self.assertEqual(decrypt_text(cipher, keys["private_key"]), message)
+
+    def test_text_variants(self):
+        for message in ("Hello RSA", "Xin chào Hưng!", "0123456789", "@#$%&*()[]{}", "😀🔐🚀", "Dòng 1\nDòng 2\r\n", "  \t ", "e\u0301"):
+            with self.subTest(message=message):
+                cipher = encrypt_text(message, PUBLIC)
+                self.assertEqual(len(cipher), len(message.encode("utf-8")))
+                self.assertEqual(decrypt_text(cipher, PRIVATE), message)
+
+    def test_non_text_messages_and_lone_surrogate(self):
+        for message in (None, [], {}, True, b"abc", "\ud800"):
+            with self.subTest(message=repr(message)), self.assertRaises(ValueError):
+                encrypt_text(message, PUBLIC)
+
+    def test_private_key_validation(self):
+        for key in (None, [], {}, {"n": 3233}, {"n": 255, "d": 2753},
+                    {"n": True, "d": 2753}, {"n": 3233, "d": -1},
+                    {"n": 3233, "d": 1.5}, {"n": 3233, "d": "bad"}):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                decrypt_text(["2790"], key)
+
+    def test_all_supported_key_sizes(self):
+        # Kiểm thử tích hợp thật; không áp đặt giới hạn thời gian sinh khóa ngẫu nhiên.
+        for bits in (512, 768, 1024, 2048):
+            with self.subTest(bits=bits):
+                keys = rsa_core.generate_rsa_keypair(bits)
+                message = "Việt 😀\n123!"
+                cipher = encrypt_text(message, keys["public_key"])
+                self.assertEqual(int(keys["public_key"]["n"]).bit_length(), bits)
+                self.assertEqual(decrypt_text(cipher, keys["private_key"]), message)
+
+    def test_crypto_uses_shared_mod_pow(self):
+        with patch("modules.rsa_crypto.mod_pow", wraps=mod_pow) as shared:
+            cipher = encrypt_text("A", PUBLIC)
+            self.assertEqual(decrypt_text(cipher, PRIVATE), "A")
+            self.assertEqual(shared.call_count, 2)
+
+    def test_no_builtin_pow_in_product_crypto(self):
+        for filename in ("rsa_crypto.py", "modular_arithmetic.py"):
+            source = (Path(__file__).resolve().parents[1] / "modules" / filename).read_text(encoding="utf-8")
+            for node in ast.walk(ast.parse(source)):
+                if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+                    self.assertNotEqual(node.func.id, "pow")
 
 
 if __name__ == "__main__":
