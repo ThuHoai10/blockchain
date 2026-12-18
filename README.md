@@ -16,13 +16,27 @@ Mở http://127.0.0.1:8000 trên trình duyệt. Dừng bằng `Ctrl+C`.
 
 ## Thuật toán tự cài đặt
 
-- Miller–Rabin 32 vòng và lọc chia thử với các số nguyên tố nhỏ.
+- Module `modules/prime_generation.py` là bộ sinh duy nhất được tích hợp ứng dụng: lọc ứng viên bằng các số nguyên tố nhỏ đến 97 trước Miller–Rabin 32 vòng.
 - Lũy thừa modulo bằng bình phương và nhân.
 - Euclid và Euclid mở rộng; nghịch đảo modulo.
 - Sinh hai số nguyên tố p, q, rồi tính n = pq, φ(n) = (p−1)(q−1), e = 65537 và d = e⁻¹ mod φ(n).
 - Mã hóa/giải mã textbook RSA theo từng byte UTF-8 để dễ quan sát phép toán.
 
 `secrets` chỉ cung cấp bit ngẫu nhiên; chương trình không dùng thư viện mật mã hay thư viện RSA có sẵn. HTTP server, JSON và giao diện dùng thư viện chuẩn/trình duyệt.
+
+## Tối ưu và đo hiệu năng sinh số nguyên tố
+
+- Website gọi `rsa_core.generate_prime()`, hàm này chuyển thẳng tới bộ sinh tối ưu trong `modules/prime_generation.py`.
+- Bản cơ bản được lưu riêng ở `tests/reference_prime.py`, chỉ dùng làm đối chứng; server không import bản này.
+- Benchmark chạy ngoại tuyến, không thêm chức năng đo đạc vào website. Công cụ ghi thời gian trung bình, trung vị và số ứng viên trung bình.
+
+Chạy benchmark với số nguyên tố 256 bit, mỗi phiên bản 100 lần để giảm nhiễu ngẫu nhiên:
+
+```powershell
+python -m benchmarks.benchmark_prime_generation --bits 256 --runs 100
+```
+
+Thay `--bits` và `--runs` để đo cấu hình khác. Khi đưa số liệu vào Chương 5, ghi rõ cấu hình, số lượt, môi trường chạy và kết quả thực nghiệm trên máy của nhóm.
 
 ## Phần TV4 — Dương Văn Hưng
 
