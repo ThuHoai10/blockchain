@@ -1,0 +1,18 @@
+flowchart TD
+  N0["Nhận ciphertext và private_key"]
+  N1["Kiểm tra danh sách không rỗng; n > 255, d > 0"]
+  N0 --> N1
+  N1 -->|Lỗi| E1["ValueError"]
+  N2["Kiểm tra mọi phần tử nguyên: 0 ≤ c < n"]
+  N1 --> N2
+  N2 -->|Lỗi| E2["ValueError"]
+  N3["Với mỗi c: m = mod_pow(c, d, n)"]
+  N2 --> N3
+  N4["Kiểm tra 0 ≤ m ≤ 255; ghép byte"]
+  N3 --> N4
+  N4 -->|Lỗi| E4["ValueError"]
+  N5["Giải mã byte thành văn bản UTF-8"]
+  N4 --> N5
+  N5 -->|Lỗi| E5["ValueError"]
+  N6["Trả văn bản khôi phục"]
+  N5 --> N6

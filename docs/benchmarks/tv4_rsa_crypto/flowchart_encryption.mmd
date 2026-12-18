@@ -1,0 +1,12 @@
+flowchart TD
+  N0["Nhận message và public_key"]
+  N1["Kiểm tra kiểu, chuỗi không rỗng; n > 255, e > 0"]
+  N0 --> N1
+  N1 -->|Lỗi| E1["ValueError"]
+  N2["Mã hóa văn bản thành byte UTF-8"]
+  N1 --> N2
+  N2 -->|Lỗi| E2["ValueError"]
+  N3["Với mỗi byte m: c = mod_pow(m, e, n)"]
+  N2 --> N3
+  N4["Trả danh sách chuỗi số thập phân"]
+  N3 --> N4

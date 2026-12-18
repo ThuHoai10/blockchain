@@ -1,0 +1,16 @@
+flowchart TD
+  N0["Nhận POST từ giao diện Web"]
+  N1["Đường dẫn thuộc API hỗ trợ?"]
+  N0 --> N1
+  N1 -->|Lỗi| E1["HTTP 404"]
+  N2["Đọc body; phân tích JSON object"]
+  N1 --> N2
+  N2 -->|Lỗi| E2["HTTP 400"]
+  N3["Kiểm tra trường và kiểu dữ liệu theo route"]
+  N2 --> N3
+  N3 -->|Lỗi| E3["HTTP 400"]
+  N4["Gọi module; đo riêng mã hóa/giải mã"]
+  N3 --> N4
+  N5["Trả JSON UTF-8: HTTP 200"]
+  N4 --> N5
+  N4 -->|Lỗi ngoài dự kiến| E500["HTTP 500: thông báo chung"]

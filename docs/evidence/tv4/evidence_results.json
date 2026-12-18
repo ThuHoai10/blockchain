@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-18T22:27:20.167747+07:00",
+  "checks": [
+    {
+      "name": "python_tests",
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-x86_64-none\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "javascript_tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/test_ui.js",
+        "tests/test_primality_ui.js"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "browser_checks": [
+    {
+      "key_bits": 512,
+      "key_info": "p · 256 bit\nq · 256 bit\nn · 512 bit",
+      "message": "Xin chào Hưng! 😀\nRSA 0123 @#",
+      "metrics": "Thông số của lần mã hóa và giải mã hiện tại\nKích thước khóa\t512 bit\nSố ký tự (Unicode code point)\t28\nSố byte UTF-8\t33\nSố phần tử bản mã\t33\nThời gian sinh khóa\t10.615 ms\nThời gian mã hóa\t0.318 ms\nThời gian giải mã\t20.228 ms\nTổng mã hóa + giải mã\t20.547 ms",
+      "matches": true
+    },
+    {
+      "key_bits": 768,
+      "key_info": "p · 384 bit\nq · 384 bit\nn · 768 bit",
+      "message": "Xin chào Hưng! 😀\nRSA 0123 @#",
+      "metrics": "Thông số của lần mã hóa và giải mã hiện tại\nKích thước khóa\t768 bit\nSố ký tự (Unicode code point)\t28\nSố byte UTF-8\t33\nSố phần tử bản mã\t33\nThời gian sinh khóa\t41.235 ms\nThời gian mã hóa\t0.471 ms\nThời gian giải mã\t49.784 ms\nTổng mã hóa + giải mã\t50.254 ms",
+      "matches": true
+    },
+    {
+      "key_bits": 1024,
+      "key_info": "p · 512 bit\nq · 512 bit\nn · 1024 bit",
+      "message": "Xin chào Hưng! 😀\nRSA 0123 @#",
+      "metrics": "Thông số của lần mã hóa và giải mã hiện tại\nKích thước khóa\t1024 bit\nSố ký tự (Unicode code point)\t28\nSố byte UTF-8\t33\nSố phần tử bản mã\t33\nThời gian sinh khóa\t318.076 ms\nThời gian mã hóa\t0.726 ms\nThời gian giải mã\t106.622 ms\nTổng mã hóa + giải mã\t107.349 ms",
+      "matches": true
+    },
+    {
+      "key_bits": 2048,
+      "key_info": "p · 1024 bit\nq · 1024 bit\nn · 2048 bit",
+      "message": "Xin chào Hưng! 😀\nRSA 0123 @#",
+      "metrics": "Thông số của lần mã hóa và giải mã hiện tại\nKích thước khóa\t2048 bit\nSố ký tự (Unicode code point)\t28\nSố byte UTF-8\t33\nSố phần tử bản mã\t33\nThời gian sinh khóa\t934.248 ms\nThời gian mã hóa\t2.137 ms\nThời gian giải mã\t779.481 ms\nTổng mã hóa + giải mã\t781.618 ms",
+      "matches": true
+    }
+  ],
+  "source_commit": "b22f92ae68f122bbffae2fadb0e628ed6f0ff8dc",
+  "browser_version": "158.0.8127.109",
+  "external_fonts_blocked_for_offline_check": true,
+  "mobile_overflow": false,
+  "primality_html_loaded": true,
+  "primality_prime_and_composite": true,
+  "page_errors": []
+}
