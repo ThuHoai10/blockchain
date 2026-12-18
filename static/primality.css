@@ -1,0 +1,292 @@
+/* Bổ sung giao diện cho điều hướng và trang kiểm tra nguyên tố Miller-Rabin (FR-02). */
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.nav-link.active {
+  color: var(--lime);
+  border-color: #38432c;
+  background: #1c2217;
+}
+
+.primality-hero {
+  height: auto;
+  padding: 44px 0 38px;
+}
+
+.primality-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 12px;
+}
+
+.full-span {
+  grid-column: 1 / -1;
+}
+
+.number-input {
+  height: 92px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.preset-btn {
+  background: #11130f;
+  color: #aab19f;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 9px;
+  font: 10px var(--mono);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.preset-btn:hover {
+  color: var(--lime);
+  border-color: #56623c;
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  align-items: end;
+  margin-top: 4px;
+}
+
+.rounds-input {
+  width: 100%;
+  height: 42px;
+  background: #11130f;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 12px;
+  color: var(--text);
+  font: 12px var(--mono);
+  outline: 0;
+}
+
+.rounds-input:focus {
+  border-color: #627742;
+}
+
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 12px;
+  background: #11130f;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: #c5cbbd;
+  font: 11px var(--sans);
+  cursor: pointer;
+}
+
+.toggle-wrap input[type="checkbox"] {
+  accent-color: var(--lime);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.error-banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #6b3330;
+  border-radius: 5px;
+  background: #231414;
+  color: #f3a6a0;
+  font: 11px/1.5 var(--sans);
+}
+
+.verdict-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #11130f;
+  margin-bottom: 14px;
+}
+
+.verdict-box.prime {
+  border-color: #4b612b;
+  background: #161d10;
+}
+
+.verdict-box.composite {
+  border-color: #6b3b2c;
+  background: #211512;
+}
+
+.verdict-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #232820;
+  color: var(--muted);
+}
+
+.verdict-box.prime .verdict-badge {
+  background: #243314;
+  color: var(--lime);
+}
+
+.verdict-box.composite .verdict-badge {
+  background: #351b16;
+  color: #f49f87;
+}
+
+.verdict-reason {
+  margin: 0;
+  color: #cfd4c7;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric-item {
+  border: 1px solid #262b24;
+  background: #11130f;
+  border-radius: 5px;
+  padding: 10px 11px;
+}
+
+.metric-label {
+  display: block;
+  font: 9px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font: 11px/1.5 var(--mono);
+  color: var(--text);
+  overflow-wrap: anywhere;
+  max-height: 60px;
+  overflow: auto;
+}
+
+.table-wrap {
+  border: 1px solid #262b24;
+  border-radius: 6px;
+  overflow: auto;
+  max-height: 360px;
+  background: #11130f;
+}
+
+.rounds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 11px/1.55 var(--mono);
+}
+
+.rounds-table th,
+.rounds-table td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid #20241e;
+  vertical-align: top;
+}
+
+.rounds-table thead th {
+  position: sticky;
+  top: 0;
+  background: #171b15;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.rounds-table td.mono-wrap {
+  max-width: 300px;
+  overflow-wrap: anywhere;
+  color: #cfd4c7;
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.pill-pass {
+  background: #1f2c14;
+  color: var(--lime);
+  border: 1px solid #3c5024;
+}
+
+.pill-fail {
+  background: #331915;
+  color: #f49f87;
+  border: 1px solid #673228;
+}
+
+.empty-cell {
+  text-align: center !important;
+  color: var(--muted);
+  padding: 20px 12px !important;
+}
+
+@media (max-width: 780px) {
+  .topbar {
+    gap: 8px;
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .primality-grid,
+  .controls-row,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
