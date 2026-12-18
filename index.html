@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="static/style.css">
   <link rel="stylesheet" href="static/primality.css">
 </head>
-<body>
+<body class="rsa-demo">
   <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">R</span> RSA <span class="brand-muted">LAB</span></a><nav class="topnav" aria-label="Điều hướng chính"><a class="nav-link active" href="index.html">RSA Demo</a><a class="nav-link" href="primality.html">Primality Test</a></nav><span class="top-note"><i></i> MÔ PHỎNG THUẬT TOÁN</span></header>
   <main>
     <section class="hero"><div class="eyebrow"><span></span> MẬT MÃ HỌC ỨNG DỤNG</div><h1>Từ số nguyên tố<br><em>đến khóa RSA.</em></h1><p>Tự sinh hai số nguyên tố lớn, xây dựng cặp khóa và thử mã hóa một thông điệp — từng bước bằng các thuật toán nền tảng.</p><div class="hero-meta"><span>01 / KEY GENERATION</span><span>02 / ENCRYPTION</span><span>03 / DECRYPTION</span></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core">RSA</div></section>
@@ -17,7 +17,28 @@
         <section class="card key-card"><div class="card-title"><span class="step">01</span><div><h3>Tạo cặp khóa</h3><p>Chọn kích thước modulus n</p></div></div><label for="bits">ĐỘ DÀI KHÓA</label><div class="select-wrap"><select id="bits"><option value="512">512 bit <span>(demo nhanh)</span></option><option value="768">768 bit</option><option value="1024">1024 bit</option><option value="2048">2048 bit</option></select><span>⌄</span></div><button id="generate" class="button primary"><span>✳</span> Sinh khóa RSA <b>→</b></button><p class="hint">Quá trình có thể mất vài giây tùy kích thước khóa.</p><div id="key-info" class="key-info hidden"></div></section>
         <section class="card"><div class="card-title"><span class="step">02</span><div><h3>Khóa công khai</h3><p>Dùng để mã hóa thông điệp</p></div><button class="copy" data-copy="public">Sao chép</button></div><label>EXPONENT E</label><div class="value-box" id="public-e">Chưa có khóa</div><label>MODULUS N</label><div class="value-box tall" id="public-n">Sinh khóa để hiển thị giá trị</div></section>
         <section class="card"><div class="card-title"><span class="step">03</span><div><h3>Khóa riêng</h3><p>Giữ bí mật — dùng để giải mã</p></div><button class="copy" data-copy="private">Sao chép</button></div><label>EXPONENT D</label><div class="value-box" id="private-d">Chưa có khóa</div><label>MODULUS N</label><div class="value-box tall" id="private-n">Sinh khóa để hiển thị giá trị</div></section>
-        <section class="card message-card"><div class="card-title"><span class="step">04</span><div><h3>Thử mã hóa &amp; giải mã</h3><p>RSA cơ bản trên từng byte UTF-8</p></div></div><label for="message">THÔNG ĐIỆP</label><textarea id="message" placeholder="Nhập nội dung cần mã hóa..." maxlength="160">Blockchain thật thú vị!</textarea><div class="actions"><button id="encrypt" class="button secondary" disabled>Mã hóa <span>↗</span></button><button id="decrypt" class="button secondary" disabled>Giải mã <span>↙</span></button></div><label>BẢN MÃ (DẠNG SỐ)</label><div class="value-box cipher" id="ciphertext">Bản mã sẽ xuất hiện ở đây</div><label>KẾT QUẢ GIẢI MÃ</label><div class="value-box result" id="plaintext">Thông điệp gốc sẽ xuất hiện ở đây</div><p id="match-result" role="status" aria-live="polite"></p></section>
+        <section class="card message-card"><div class="card-title"><span class="step">04</span><div><h3>Thử mã hóa &amp; giải mã</h3><p>RSA cơ bản trên từng byte UTF-8</p></div></div><label for="message">THÔNG ĐIỆP</label><textarea id="message" placeholder="Nhập nội dung cần mã hóa..." maxlength="160">Blockchain thật thú vị!</textarea><div class="actions"><button id="encrypt" class="button secondary" disabled>Mã hóa <span>↗</span></button><button id="decrypt" class="button secondary" disabled>Giải mã <span>↙</span></button></div><label>BẢN MÃ (DẠNG SỐ)</label><div class="value-box cipher" id="ciphertext">Bản mã sẽ xuất hiện ở đây</div><label>KẾT QUẢ GIẢI MÃ</label><div class="value-box result" id="plaintext">Thông điệp gốc sẽ xuất hiện ở đây</div><p id="match-result" role="status" aria-live="polite"></p><div class="actions"><button id="copy-cipher" class="button secondary" disabled>Sao chép bản mã</button><button id="copy-plaintext" class="button secondary" disabled>Sao chép văn bản giải mã</button></div></section>
+        <section class="card message-card rsa-metrics" aria-labelledby="metrics-title">
+          <div class="card-title"><span class="step">05</span><div><h3 id="metrics-title">Thông số thực nghiệm</h3><p>Thời gian xử lý tại backend, không gồm HTTP và cập nhật giao diện</p></div></div>
+          <div class="metrics-grid">
+            <table><caption>Thông số của lần mã hóa và giải mã hiện tại</caption><tbody>
+              <tr><th scope="row">Kích thước khóa</th><td id="metric-key-bits">—</td></tr>
+              <tr><th scope="row">Số ký tự (Unicode code point)</th><td id="metric-characters">—</td></tr>
+              <tr><th scope="row">Số byte UTF-8</th><td id="metric-bytes">—</td></tr>
+              <tr><th scope="row">Số phần tử bản mã</th><td id="metric-cipher-count">—</td></tr>
+              <tr><th scope="row">Thời gian sinh khóa</th><td id="metric-keygen">—</td></tr>
+              <tr><th scope="row">Thời gian mã hóa</th><td id="metric-encryption">—</td></tr>
+              <tr><th scope="row">Thời gian giải mã</th><td id="metric-decryption">—</td></tr>
+              <tr><th scope="row">Tổng mã hóa + giải mã</th><td id="metric-total">—</td></tr>
+            </tbody></table>
+            <figure class="timing-chart" aria-labelledby="timing-title">
+              <figcaption id="timing-title">So sánh thời gian xử lý (ms)</figcaption>
+              <div class="timing-row"><span>Mã hóa</span><strong id="bar-encryption-label">—</strong><div class="timing-track"><div id="bar-encryption" class="timing-bar"></div></div></div>
+              <div class="timing-row"><span>Giải mã</span><strong id="bar-decryption-label">—</strong><div class="timing-track"><div id="bar-decryption" class="timing-bar decryption-bar"></div></div></div>
+              <p class="hint">Dấu —: chưa có phép đo. Một byte UTF-8 tương ứng một phần tử bản mã. Số ký tự có thể khác số byte; emoji ghép có thể gồm nhiều code point.</p>
+            </figure>
+          </div>
+        </section>
       </div>
       <div class="notice"><span>i</span><p><b>Lưu ý học tập.</b> Đây là RSA textbook để minh họa phép toán. Mã hóa từng byte không có padding nên <b>không an toàn cho dữ liệu thực tế</b>. Không dùng khóa riêng trong demo cho mục đích bảo mật.</p></div>
     </section>

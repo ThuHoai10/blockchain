@@ -1,6 +1,8 @@
 """Máy chủ HTTP cục bộ cho giao diện trình diễn sinh khóa RSA."""
 
 import json
+import logging
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -12,6 +14,21 @@ PORT = 8000
 ROOT = Path(__file__).resolve().parent
 MAX_PRIMALITY_DIGITS = 1500
 MAX_PRIMALITY_ROUNDS = 200
+
+
+def _parse_key_bits(value):
+    """Không làm tròn số thực hoặc coi boolean là số bit."""
+    if isinstance(value, str) and value.isascii() and value.isdecimal():
+        value = int(value)
+    if type(value) is not int or value not in (512, 768, 1024, 2048):
+        raise ValueError("Độ dài khóa phải là số nguyên 512, 768, 1024 hoặc 2048 bit.")
+    return value
+
+
+def _require_fields(data, *fields):
+    for field in fields:
+        if field not in data:
+            raise ValueError(f"Thiếu trường '{field}'.")
 
 
 def _parse_primality_request(data):
@@ -109,26 +126,55 @@ class RsaDemoHandler(SimpleHTTPRequestHandler):
     def do_POST(self):
         """Nhiệm vụ: định tuyến API POST đến chức năng tạo khóa, mã hóa hoặc giải mã."""
         route = urlparse(self.path).path
+        if route not in ("/api/keygen", "/api/encrypt", "/api/decrypt", "/api/primality"):
+            self._send_json(404, {"error": "Không tìm thấy API."})
+            return
         try:
             length = int(self.headers.get("Content-Length", "0"))
+            if length < 0:
+                raise ValueError("Content-Length phải không âm.")
             data = json.loads(self.rfile.read(length) or b"{}")
+            if not isinstance(data, dict):
+                raise ValueError("Dữ liệu yêu cầu phải là một đối tượng JSON.")
             if route == "/api/keygen":
-                result = generate_rsa_keypair(int(data.get("bits", 512)))
+                result = generate_rsa_keypair(_parse_key_bits(data.get("bits", 512)))
             elif route == "/api/encrypt":
-                result = {"ciphertext": encrypt_text(data.get("message", ""), data["public_key"])}
+                _require_fields(data, "message", "public_key")
+                # Chỉ đo lời gọi module, không gồm HTTP, JSON hay cập nhật giao diện.
+                start = time.perf_counter()
+                ciphertext = encrypt_text(data["message"], data["public_key"])
+                elapsed_ms = (time.perf_counter() - start) * 1000
+                result = {"ciphertext": ciphertext, "metrics": {
+                    "encryption_time_ms": elapsed_ms,
+                    "character_count": len(data["message"]),
+                    "utf8_byte_count": len(data["message"].encode("utf-8")),
+                    "ciphertext_count": len(ciphertext),
+                    "key_bits": int(data["public_key"]["n"]).bit_length(),
+                }}
             elif route == "/api/decrypt":
-                result = {"message": decrypt_text(data.get("ciphertext", []), data["private_key"])}
+                _require_fields(data, "ciphertext", "private_key")
+                start = time.perf_counter()
+                message = decrypt_text(data["ciphertext"], data["private_key"])
+                elapsed_ms = (time.perf_counter() - start) * 1000
+                result = {"message": message, "metrics": {
+                    "decryption_time_ms": elapsed_ms,
+                    "character_count": len(message),
+                    "utf8_byte_count": len(message.encode("utf-8")),
+                    "ciphertext_count": len(data["ciphertext"]),
+                    "key_bits": int(data["private_key"]["n"]).bit_length(),
+                }}
             elif route == "/api/primality":
                 n, k, use_small_primes = _parse_primality_request(data)
                 result = _serialize_primality_result(
                     miller_rabin_detailed(n, k=k, use_small_primes=use_small_primes)
                 )
-            else:
-                self._send_json(404, {"error": "Không tìm thấy API."})
-                return
             self._send_json(200, result)
-        except (ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
+        except (ValueError, KeyError, TypeError) as error:
             self._send_json(400, {"error": str(error)})
+        except Exception:
+            # Ghi traceback ở terminal; trình duyệt chỉ nhận thông báo chung.
+            logging.exception("Lỗi nội bộ khi xử lý API %s", route)
+            self._send_json(500, {"error": "Lỗi nội bộ máy chủ. Vui lòng thử lại."})
 
 
 def run_server():
