@@ -1,0 +1,1001 @@
+{
+  "created_at": "2026-12-18T22:19:31.408253+07:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.6 (main, Jul 18 2026, 17:08:46) [MSC v.1944 64 bit (AMD64)]",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "logical_cpu_count": 12,
+    "timer": "time.perf_counter"
+  },
+  "config": {
+    "runs": 5,
+    "warmup_roundtrips": 1,
+    "mode": "full",
+    "key_sizes": [
+      512,
+      768,
+      1024,
+      2048
+    ],
+    "message_lengths_bytes": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "message_key_bits": 1024,
+    "keygen_included": false
+  },
+  "source_sha256": {
+    "modules/rsa_crypto.py": "3c50b992eb8ba28e11fe71f23beafdc035751bb922e3e0e87b0dd484c708e578",
+    "modules/modular_arithmetic.py": "42bdeceda43fd51e70d3a2c567d03f81e28842390e97873849c6d5aac1258617",
+    "modules/rsa_keygen.py": "30c015fc22a1110ad6a871de2347a9d053c9c40f69704f4f14c9cda347bf0576"
+  },
+  "key_size": [
+    {
+      "label": "512 bit",
+      "key_bits": 512,
+      "message": "Xin chào Hưng!",
+      "character_count": 14,
+      "utf8_byte_count": 16,
+      "ciphertext_count": 16,
+      "ciphertext_json_bytes": 2510,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.2110000466927886,
+        "min_ms": 0.17749995458871126,
+        "max_ms": 0.2661000471562147,
+        "median_ms": 0.19690010230988264,
+        "stdev_ms": 0.03785498885924216
+      },
+      "decryption": {
+        "mean_ms": 11.821240023709834,
+        "min_ms": 10.592400096356869,
+        "max_ms": 14.16280004195869,
+        "median_ms": 10.879499954171479,
+        "stdev_ms": 1.5835140366082912
+      },
+      "total": {
+        "mean_ms": 12.032240070402622,
+        "min_ms": 10.76990005094558,
+        "max_ms": 14.428900089114904,
+        "median_ms": 11.060800054110587,
+        "stdev_ms": 1.6206284745636477
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.2661000471562147,
+          "decryption_ms": 14.16280004195869,
+          "total_ms": 14.428900089114904,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.19690010230988264,
+          "decryption_ms": 10.702400002628565,
+          "total_ms": 10.899300104938447,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.17749995458871126,
+          "decryption_ms": 10.592400096356869,
+          "total_ms": 10.76990005094558,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.2332000294700265,
+          "decryption_ms": 12.769100023433566,
+          "total_ms": 13.002300052903593,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.1813000999391079,
+          "decryption_ms": 10.879499954171479,
+          "total_ms": 11.060800054110587,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "768 bit",
+      "key_bits": 768,
+      "message": "Xin chào Hưng!",
+      "character_count": 14,
+      "utf8_byte_count": 16,
+      "ciphertext_count": 16,
+      "ciphertext_json_bytes": 3744,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.46211995650082827,
+        "min_ms": 0.2671999391168356,
+        "max_ms": 0.9558999445289373,
+        "median_ms": 0.39770000148564577,
+        "stdev_ms": 0.2849489683259958
+      },
+      "decryption": {
+        "mean_ms": 34.08660001587123,
+        "min_ms": 27.532299980521202,
+        "max_ms": 38.881100015714765,
+        "median_ms": 34.75089999847114,
+        "stdev_ms": 4.157974389706299
+      },
+      "total": {
+        "mean_ms": 34.548719972372055,
+        "min_ms": 27.799499919638038,
+        "max_ms": 39.27880001720041,
+        "median_ms": 35.02049995586276,
+        "stdev_ms": 4.265319592794302
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.2671999391168356,
+          "decryption_ms": 27.532299980521202,
+          "total_ms": 27.799499919638038,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.42019993998110294,
+          "decryption_ms": 33.593300031498075,
+          "total_ms": 34.01349997147918,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.2695999573916197,
+          "decryption_ms": 34.75089999847114,
+          "total_ms": 35.02049995586276,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.39770000148564577,
+          "decryption_ms": 38.881100015714765,
+          "total_ms": 39.27880001720041,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.9558999445289373,
+          "decryption_ms": 35.67540005315095,
+          "total_ms": 36.63129999767989,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "1024 bit",
+      "key_bits": 1024,
+      "message": "Xin chào Hưng!",
+      "character_count": 14,
+      "utf8_byte_count": 16,
+      "ciphertext_count": 16,
+      "ciphertext_json_bytes": 4979,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.4400600213557482,
+        "min_ms": 0.37670007441192865,
+        "max_ms": 0.6157999159768224,
+        "median_ms": 0.39499998092651367,
+        "stdev_ms": 0.1008000528579892
+      },
+      "decryption": {
+        "mean_ms": 59.64097997639328,
+        "min_ms": 54.880799958482385,
+        "max_ms": 65.8438999671489,
+        "median_ms": 56.47259997203946,
+        "stdev_ms": 5.569172728702038
+      },
+      "total": {
+        "mean_ms": 60.08103999774903,
+        "min_ms": 55.25750003289431,
+        "max_ms": 66.23889994807541,
+        "median_ms": 56.90590001177043,
+        "stdev_ms": 5.629942793125428
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.39499998092651367,
+          "decryption_ms": 65.8438999671489,
+          "total_ms": 66.23889994807541,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.6157999159768224,
+          "decryption_ms": 65.57330000214279,
+          "total_ms": 66.18909991811961,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.4333000397309661,
+          "decryption_ms": 56.47259997203946,
+          "total_ms": 56.90590001177043,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3795000957325101,
+          "decryption_ms": 55.43429998215288,
+          "total_ms": 55.81380007788539,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.37670007441192865,
+          "decryption_ms": 54.880799958482385,
+          "total_ms": 55.25750003289431,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "2048 bit",
+      "key_bits": 2048,
+      "message": "Xin chào Hưng!",
+      "character_count": 14,
+      "utf8_byte_count": 16,
+      "ciphertext_count": 16,
+      "ciphertext_json_bytes": 9916,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 1.0897799395024776,
+        "min_ms": 1.0558998910710216,
+        "max_ms": 1.1078999377787113,
+        "median_ms": 1.102200010791421,
+        "stdev_ms": 0.02170640178596277
+      },
+      "decryption": {
+        "mean_ms": 368.3152600424364,
+        "min_ms": 360.1915000472218,
+        "max_ms": 388.2150000426918,
+        "median_ms": 364.8191000102088,
+        "stdev_ms": 11.348702528348722
+      },
+      "total": {
+        "mean_ms": 369.4050399819389,
+        "min_ms": 361.2473999382928,
+        "max_ms": 389.32289998047054,
+        "median_ms": 365.9216999076307,
+        "stdev_ms": 11.362347408689942
+      },
+      "samples": [
+        {
+          "encryption_ms": 1.1078999377787113,
+          "decryption_ms": 388.2150000426918,
+          "total_ms": 389.32289998047054,
+          "matches": true
+        },
+        {
+          "encryption_ms": 1.1025998974218965,
+          "decryption_ms": 364.8191000102088,
+          "total_ms": 365.9216999076307,
+          "matches": true
+        },
+        {
+          "encryption_ms": 1.080299960449338,
+          "decryption_ms": 362.3483000556007,
+          "total_ms": 363.42860001605004,
+          "matches": true
+        },
+        {
+          "encryption_ms": 1.102200010791421,
+          "decryption_ms": 366.002400056459,
+          "total_ms": 367.10460006725043,
+          "matches": true
+        },
+        {
+          "encryption_ms": 1.0558998910710216,
+          "decryption_ms": 360.1915000472218,
+          "total_ms": 361.2473999382928,
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "message_length": [
+    {
+      "label": "16 byte",
+      "key_bits": 1024,
+      "message": "RSA demo 0123456",
+      "character_count": 16,
+      "utf8_byte_count": 16,
+      "ciphertext_count": 16,
+      "ciphertext_json_bytes": 4977,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.35953999031335115,
+        "min_ms": 0.3477999707683921,
+        "max_ms": 0.3890000516548753,
+        "median_ms": 0.35200000274926424,
+        "stdev_ms": 0.017039923891680336
+      },
+      "decryption": {
+        "mean_ms": 51.81751996278763,
+        "min_ms": 50.96119991503656,
+        "max_ms": 52.54950001835823,
+        "median_ms": 52.06489993724972,
+        "stdev_ms": 0.7193144539614983
+      },
+      "total": {
+        "mean_ms": 52.17705995310098,
+        "min_ms": 51.350199966691434,
+        "max_ms": 52.908799960277975,
+        "median_ms": 52.41269990801811,
+        "stdev_ms": 0.7105023673337922
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.359299941919744,
+          "decryption_ms": 52.54950001835823,
+          "total_ms": 52.908799960277975,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.34959998447448015,
+          "decryption_ms": 51.15109996404499,
+          "total_ms": 51.50069994851947,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3477999707683921,
+          "decryption_ms": 52.06489993724972,
+          "total_ms": 52.41269990801811,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.35200000274926424,
+          "decryption_ms": 52.36089997924864,
+          "total_ms": 52.71289998199791,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3890000516548753,
+          "decryption_ms": 50.96119991503656,
+          "total_ms": 51.350199966691434,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "32 byte",
+      "key_bits": 1024,
+      "message": "RSA demo 01234567RSA demo 012345",
+      "character_count": 32,
+      "utf8_byte_count": 32,
+      "ciphertext_count": 32,
+      "ciphertext_json_bytes": 9953,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.6852799793705344,
+        "min_ms": 0.6613999139517546,
+        "max_ms": 0.717200106009841,
+        "median_ms": 0.6826999597251415,
+        "stdev_ms": 0.02452917838950027
+      },
+      "decryption": {
+        "mean_ms": 103.87346004135907,
+        "min_ms": 102.37590002361685,
+        "max_ms": 106.0010000364855,
+        "median_ms": 103.79480000119656,
+        "stdev_ms": 1.5491892021482299
+      },
+      "total": {
+        "mean_ms": 104.5587400207296,
+        "min_ms": 103.038499946706,
+        "max_ms": 106.71820014249533,
+        "median_ms": 104.45619991514832,
+        "stdev_ms": 1.5617310471413075
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.717200106009841,
+          "decryption_ms": 106.0010000364855,
+          "total_ms": 106.71820014249533,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.6625999230891466,
+          "decryption_ms": 102.37590002361685,
+          "total_ms": 103.038499946706,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.6826999597251415,
+          "decryption_ms": 104.75380008574575,
+          "total_ms": 105.4365000454709,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.7024999940767884,
+          "decryption_ms": 102.44180005975068,
+          "total_ms": 103.14430005382746,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.6613999139517546,
+          "decryption_ms": 103.79480000119656,
+          "total_ms": 104.45619991514832,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "64 byte",
+      "key_bits": 1024,
+      "message": "RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 0123",
+      "character_count": 64,
+      "utf8_byte_count": 64,
+      "ciphertext_count": 64,
+      "ciphertext_json_bytes": 19905,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 1.3841599691659212,
+        "min_ms": 1.348799909465015,
+        "max_ms": 1.457400037907064,
+        "median_ms": 1.3772998936474323,
+        "stdev_ms": 0.0439238607605337
+      },
+      "decryption": {
+        "mean_ms": 208.4985200315714,
+        "min_ms": 206.86290005687624,
+        "max_ms": 211.68549999129027,
+        "median_ms": 208.27860001008958,
+        "stdev_ms": 1.8915879220457383
+      },
+      "total": {
+        "mean_ms": 209.8826800007373,
+        "min_ms": 208.21169996634126,
+        "max_ms": 213.03720003925264,
+        "median_ms": 209.73600004799664,
+        "stdev_ms": 1.8849789484631831
+      },
+      "samples": [
+        {
+          "encryption_ms": 1.457400037907064,
+          "decryption_ms": 208.27860001008958,
+          "total_ms": 209.73600004799664,
+          "matches": true
+        },
+        {
+          "encryption_ms": 1.3772998936474323,
+          "decryption_ms": 207.31050008907914,
+          "total_ms": 208.68779998272657,
+          "matches": true
+        },
+        {
+          "encryption_ms": 1.3517000479623675,
+          "decryption_ms": 211.68549999129027,
+          "total_ms": 213.03720003925264,
+          "matches": true
+        },
+        {
+          "encryption_ms": 1.3855999568477273,
+          "decryption_ms": 208.3551000105217,
+          "total_ms": 209.74069996736944,
+          "matches": true
+        },
+        {
+          "encryption_ms": 1.348799909465015,
+          "decryption_ms": 206.86290005687624,
+          "total_ms": 208.21169996634126,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "128 byte",
+      "key_bits": 1024,
+      "message": "RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo ",
+      "character_count": 128,
+      "utf8_byte_count": 128,
+      "ciphertext_count": 128,
+      "ciphertext_json_bytes": 39808,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 2.767940005287528,
+        "min_ms": 2.6857999619096518,
+        "max_ms": 2.8230000752955675,
+        "median_ms": 2.7860000263899565,
+        "stdev_ms": 0.05654220789578241
+      },
+      "decryption": {
+        "mean_ms": 420.3513599699363,
+        "min_ms": 416.7802999727428,
+        "max_ms": 422.60569997597486,
+        "median_ms": 420.70569994393736,
+        "stdev_ms": 2.161986407807982
+      },
+      "total": {
+        "mean_ms": 423.11929997522384,
+        "min_ms": 419.56629999913275,
+        "max_ms": 425.34179997164756,
+        "median_ms": 423.52870001923293,
+        "stdev_ms": 2.152165287211278
+      },
+      "samples": [
+        {
+          "encryption_ms": 2.8230000752955675,
+          "decryption_ms": 420.70569994393736,
+          "total_ms": 423.52870001923293,
+          "matches": true
+        },
+        {
+          "encryption_ms": 2.6857999619096518,
+          "decryption_ms": 420.4626999562606,
+          "total_ms": 423.1484999181703,
+          "matches": true
+        },
+        {
+          "encryption_ms": 2.736099995672703,
+          "decryption_ms": 422.60569997597486,
+          "total_ms": 425.34179997164756,
+          "matches": true
+        },
+        {
+          "encryption_ms": 2.7860000263899565,
+          "decryption_ms": 416.7802999727428,
+          "total_ms": 419.56629999913275,
+          "matches": true
+        },
+        {
+          "encryption_ms": 2.8087999671697617,
+          "decryption_ms": 421.2024000007659,
+          "total_ms": 424.0111999679357,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "256 byte",
+      "key_bits": 1024,
+      "message": "RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567RSA demo 01234567R",
+      "character_count": 256,
+      "utf8_byte_count": 256,
+      "ciphertext_count": 256,
+      "ciphertext_json_bytes": 79617,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 5.328599992208183,
+        "min_ms": 5.140000022947788,
+        "max_ms": 5.707699921913445,
+        "median_ms": 5.266000051051378,
+        "stdev_ms": 0.22648359078681485
+      },
+      "decryption": {
+        "mean_ms": 851.2694400036708,
+        "min_ms": 834.4733000267297,
+        "max_ms": 870.8926999242976,
+        "median_ms": 846.6749000363052,
+        "stdev_ms": 15.148151189072841
+      },
+      "total": {
+        "mean_ms": 856.5980399958789,
+        "min_ms": 840.1809999486431,
+        "max_ms": 876.158699975349,
+        "median_ms": 852.0226000109687,
+        "stdev_ms": 15.0101835769449
+      },
+      "samples": [
+        {
+          "encryption_ms": 5.707699921913445,
+          "decryption_ms": 834.4733000267297,
+          "total_ms": 840.1809999486431,
+          "matches": true
+        },
+        {
+          "encryption_ms": 5.181599990464747,
+          "decryption_ms": 841.4758000290021,
+          "total_ms": 846.6574000194669,
+          "matches": true
+        },
+        {
+          "encryption_ms": 5.347699974663556,
+          "decryption_ms": 846.6749000363052,
+          "total_ms": 852.0226000109687,
+          "matches": true
+        },
+        {
+          "encryption_ms": 5.140000022947788,
+          "decryption_ms": 862.8305000020191,
+          "total_ms": 867.9705000249669,
+          "matches": true
+        },
+        {
+          "encryption_ms": 5.266000051051378,
+          "decryption_ms": 870.8926999242976,
+          "total_ms": 876.158699975349,
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "text_type": [
+    {
+      "label": "Tiếng Anh",
+      "key_bits": 1024,
+      "message": "Hello, RSA!",
+      "character_count": 11,
+      "utf8_byte_count": 11,
+      "ciphertext_count": 11,
+      "ciphertext_json_bytes": 3424,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.26766001246869564,
+        "min_ms": 0.25749998167157173,
+        "max_ms": 0.29180001001805067,
+        "median_ms": 0.26300002355128527,
+        "stdev_ms": 0.013738925151830391
+      },
+      "decryption": {
+        "mean_ms": 38.56001996900886,
+        "min_ms": 37.75289992336184,
+        "max_ms": 40.405399980954826,
+        "median_ms": 38.41759997885674,
+        "stdev_ms": 1.0813908762678028
+      },
+      "total": {
+        "mean_ms": 38.82767998147756,
+        "min_ms": 38.01589994691312,
+        "max_ms": 40.6628999626264,
+        "median_ms": 38.67919999174774,
+        "stdev_ms": 1.0780445124636473
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.29180001001805067,
+          "decryption_ms": 38.427699939347804,
+          "total_ms": 38.719499949365854,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.25749998167157173,
+          "decryption_ms": 40.405399980954826,
+          "total_ms": 40.6628999626264,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.26300002355128527,
+          "decryption_ms": 37.75289992336184,
+          "total_ms": 38.01589994691312,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.264400034211576,
+          "decryption_ms": 37.796500022523105,
+          "total_ms": 38.06090005673468,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.26160001289099455,
+          "decryption_ms": 38.41759997885674,
+          "total_ms": 38.67919999174774,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "Tiếng Việt",
+      "key_bits": 1024,
+      "message": "Xin chào Hưng!",
+      "character_count": 14,
+      "utf8_byte_count": 16,
+      "ciphertext_count": 16,
+      "ciphertext_json_bytes": 4979,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.38073998875916004,
+        "min_ms": 0.36339997313916683,
+        "max_ms": 0.3933999687433243,
+        "median_ms": 0.38400001358240843,
+        "stdev_ms": 0.011205254021949867
+      },
+      "decryption": {
+        "mean_ms": 54.53283996321261,
+        "min_ms": 53.13929996918887,
+        "max_ms": 55.761200026609,
+        "median_ms": 54.74669998511672,
+        "stdev_ms": 0.9896048625213153
+      },
+      "total": {
+        "mean_ms": 54.91357995197177,
+        "min_ms": 53.53269993793219,
+        "max_ms": 56.14520004019141,
+        "median_ms": 55.13199989218265,
+        "stdev_ms": 0.9882373943280754
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.36339997313916683,
+          "decryption_ms": 54.05049992259592,
+          "total_ms": 54.413899895735085,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.38400001358240843,
+          "decryption_ms": 55.761200026609,
+          "total_ms": 56.14520004019141,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.385299907065928,
+          "decryption_ms": 54.74669998511672,
+          "total_ms": 55.13199989218265,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3776000812649727,
+          "decryption_ms": 54.966499912552536,
+          "total_ms": 55.34409999381751,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3933999687433243,
+          "decryption_ms": 53.13929996918887,
+          "total_ms": 53.53269993793219,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "Chuỗi số",
+      "key_bits": 1024,
+      "message": "0123456789",
+      "character_count": 10,
+      "utf8_byte_count": 10,
+      "ciphertext_count": 10,
+      "ciphertext_json_bytes": 3112,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.22384000476449728,
+        "min_ms": 0.21730002481490374,
+        "max_ms": 0.23370003327727318,
+        "median_ms": 0.22119993809610605,
+        "stdev_ms": 0.006551568474818178
+      },
+      "decryption": {
+        "mean_ms": 33.20439998060465,
+        "min_ms": 32.483399962075055,
+        "max_ms": 33.75820000655949,
+        "median_ms": 33.5075999610126,
+        "stdev_ms": 0.5648360831495887
+      },
+      "total": {
+        "mean_ms": 33.428239985369146,
+        "min_ms": 32.70459990017116,
+        "max_ms": 33.97820005193353,
+        "median_ms": 33.73459994327277,
+        "stdev_ms": 0.5681197370478928
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.2269999822601676,
+          "decryption_ms": 33.5075999610126,
+          "total_ms": 33.73459994327277,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.22000004537403584,
+          "decryption_ms": 33.75820000655949,
+          "total_ms": 33.97820005193353,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.22119993809610605,
+          "decryption_ms": 32.483399962075055,
+          "total_ms": 32.70459990017116,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.21730002481490374,
+          "decryption_ms": 32.719000009819865,
+          "total_ms": 32.93630003463477,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.23370003327727318,
+          "decryption_ms": 33.55379996355623,
+          "total_ms": 33.7874999968335,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "Ký tự đặc biệt",
+      "key_bits": 1024,
+      "message": "!@#$%^&*()[]{}",
+      "character_count": 14,
+      "utf8_byte_count": 14,
+      "ciphertext_count": 14,
+      "ciphertext_json_bytes": 4352,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.3280200297012925,
+        "min_ms": 0.30120008159428835,
+        "max_ms": 0.3687000134959817,
+        "median_ms": 0.3228000132367015,
+        "stdev_ms": 0.024776826330915654
+      },
+      "decryption": {
+        "mean_ms": 46.484899963252246,
+        "min_ms": 45.90159992221743,
+        "max_ms": 47.6811999687925,
+        "median_ms": 46.34469992015511,
+        "stdev_ms": 0.7254827751778192
+      },
+      "total": {
+        "mean_ms": 46.81291999295354,
+        "min_ms": 46.228199964389205,
+        "max_ms": 48.00199996680021,
+        "median_ms": 46.66749993339181,
+        "stdev_ms": 0.71485876542705
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.32079999800771475,
+          "decryption_ms": 47.6811999687925,
+          "total_ms": 48.00199996680021,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3228000132367015,
+          "decryption_ms": 46.34469992015511,
+          "total_ms": 46.66749993339181,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3266000421717763,
+          "decryption_ms": 45.90159992221743,
+          "total_ms": 46.228199964389205,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.30120008159428835,
+          "decryption_ms": 46.56669998075813,
+          "total_ms": 46.86790006235242,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3687000134959817,
+          "decryption_ms": 45.93030002433807,
+          "total_ms": 46.29900003783405,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "Emoji",
+      "key_bits": 1024,
+      "message": "😀🔐🚀",
+      "character_count": 3,
+      "utf8_byte_count": 12,
+      "ciphertext_count": 12,
+      "ciphertext_json_bytes": 3738,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.2851400291547179,
+        "min_ms": 0.26780006010085344,
+        "max_ms": 0.29440002981573343,
+        "median_ms": 0.2883999841287732,
+        "stdev_ms": 0.010743722805515754
+      },
+      "decryption": {
+        "mean_ms": 40.213119983673096,
+        "min_ms": 39.122399990446866,
+        "max_ms": 41.222100029699504,
+        "median_ms": 39.88299996126443,
+        "stdev_ms": 0.8688272153880141
+      },
+      "total": {
+        "mean_ms": 40.498260012827814,
+        "min_ms": 39.404800045304,
+        "max_ms": 41.5148000465706,
+        "median_ms": 40.171399945393205,
+        "stdev_ms": 0.8753896981209971
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.2883999841287732,
+          "decryption_ms": 39.88299996126443,
+          "total_ms": 40.171399945393205,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.2824000548571348,
+          "decryption_ms": 39.122399990446866,
+          "total_ms": 39.404800045304,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.26780006010085344,
+          "decryption_ms": 39.863199926912785,
+          "total_ms": 40.13099998701364,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.2927000168710947,
+          "decryption_ms": 41.222100029699504,
+          "total_ms": 41.5148000465706,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.29440002981573343,
+          "decryption_ms": 40.97490001004189,
+          "total_ms": 41.269300039857626,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "label": "Nhiều dòng",
+      "key_bits": 1024,
+      "message": "Dòng 1\nDòng 2\n",
+      "character_count": 14,
+      "utf8_byte_count": 16,
+      "ciphertext_count": 16,
+      "ciphertext_json_bytes": 4981,
+      "runs": 5,
+      "matches": true,
+      "encryption": {
+        "mean_ms": 0.37153998855501413,
+        "min_ms": 0.3554999129846692,
+        "max_ms": 0.3845000173896551,
+        "median_ms": 0.37130003329366446,
+        "stdev_ms": 0.011887969713513592
+      },
+      "decryption": {
+        "mean_ms": 54.34629998635501,
+        "min_ms": 52.636099979281425,
+        "max_ms": 57.22900002729148,
+        "median_ms": 53.581199957989156,
+        "stdev_ms": 1.9235966661228339
+      },
+      "total": {
+        "mean_ms": 54.71783997491002,
+        "min_ms": 53.00109996460378,
+        "max_ms": 57.61350004468113,
+        "median_ms": 53.95249999128282,
+        "stdev_ms": 1.9260765881550193
+      },
+      "samples": [
+        {
+          "encryption_ms": 0.3649999853223562,
+          "decryption_ms": 52.636099979281425,
+          "total_ms": 53.00109996460378,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.38139999378472567,
+          "decryption_ms": 52.93889995664358,
+          "total_ms": 53.32029995042831,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.37130003329366446,
+          "decryption_ms": 53.581199957989156,
+          "total_ms": 53.95249999128282,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3554999129846692,
+          "decryption_ms": 55.346300010569394,
+          "total_ms": 55.70179992355406,
+          "matches": true
+        },
+        {
+          "encryption_ms": 0.3845000173896551,
+          "decryption_ms": 57.22900002729148,
+          "total_ms": 57.61350004468113,
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+✔ Hiển thị kết quả số nguyên tố xác suất và bảng từng vòng (2.5384ms)
+✔ Báo lỗi rõ ràng khi nhập rỗng hoặc k không hợp lệ mà không gọi API (0.9438ms)
+✔ So sánh với thông điệp đã mã hóa dù ô nhập thay đổi, và phát hiện không khớp (3.4974ms)
+✔ Khóa thao tác đồng thời và chụp thông điệp trước khi chờ phản hồi (1.246ms)
+✔ Lỗi sinh khóa và mã hóa không để lại bản mã cũ có thể giải mã (2.1155ms)
+✔ Độ dài bit chính xác và không nhận Number có thể mất độ chính xác (1.177ms)
+✔ Hiển thị p, q, n chính xác cho cả bốn cỡ khóa (1.9416ms)
+✔ Hiển thị metrics backend, phân biệt code point/UTF-8 và xóa phép đo cũ (1.5352ms)
+✔ Lỗi HTTP và JSON không hợp lệ được hiển thị, nút được mở lại (0.9142ms)
+✔ Clipboard bị từ chối được báo lỗi thay vì phát sinh promise chưa xử lý (1.233ms)
+✔ Bộ đếm khi nhập phân biệt code point và byte UTF-8, không đổi metrics lần mã hóa (0.9568ms)
+✔ Ẩn/hiện khóa giữ nguyên giá trị và thu gọn lại khi sinh khóa mới (0.9392ms)
+✔ Mở rộng bản mã không thay đổi nội dung, được reset khi mã hóa lại (1.758ms)
+✔ Không khớp được cảnh báo, không báo thành công; xóa cả kết quả đối chiếu trong bảng (0.925ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.9296

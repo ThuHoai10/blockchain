@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant U as Giao diện Web
+    participant A as REST API
+    participant R as Module RSA
+    U->>A: POST /api/keygen (bits)
+    A->>R: generate_rsa_keypair(bits)
+    R-->>A: public_key, private_key, details
+    A-->>U: JSON khóa và thời gian sinh khóa
+    U->>A: POST /api/encrypt (message, public_key)
+    A->>R: encrypt_text(message, public_key)
+    R-->>A: ciphertext
+    A-->>U: ciphertext và metrics mã hóa
+    Note over U: Lưu thông điệp tại lúc mã hóa
+    U->>A: POST /api/decrypt (ciphertext, private_key)
+    A->>R: decrypt_text(ciphertext, private_key)
+    R-->>A: message
+    A-->>U: message và metrics giải mã
+    Note over U: So sánh với thông điệp đã lưu

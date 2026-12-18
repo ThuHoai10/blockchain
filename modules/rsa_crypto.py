@@ -13,6 +13,7 @@ def _integer(value, label):
 
 
 def _read_key(key, exponent_name):
+    """Kiểm tra cấu trúc và miền số; không chứng minh khóa thuộc một cặp RSA."""
     if not isinstance(key, dict) or "n" not in key or exponent_name not in key:
         raise ValueError(f"Khóa phải chứa n và {exponent_name}.")
     n = _integer(key["n"], "Modulus n")
@@ -32,7 +33,11 @@ def encrypt_text(message, public_key):
         raise ValueError("Thông điệp không được để trống.")
     n, e = _read_key(public_key, "e")
     # Mỗi byte m được mã hóa thành c = m^e mod n.
-    return [str(mod_pow(byte, e, n)) for byte in message.encode("utf-8")]
+    try:
+        message_bytes = message.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise ValueError("Thông điệp chứa ký tự không thể mã hóa UTF-8.") from error
+    return [str(mod_pow(byte, e, n)) for byte in message_bytes]
 
 
 def decrypt_text(ciphertext, private_key):
