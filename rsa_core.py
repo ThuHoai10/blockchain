@@ -7,6 +7,7 @@ from modules.prime_generation import (
     is_probable_prime_optimized,
 )
 from modules.rsa_crypto import encrypt_text, decrypt_text
+from modules.rsa_keygen import benchmark_keygen, generate_rsa_keypair, validate_rsa_keypair
 
 
 def gcd(a, b):
@@ -40,28 +41,3 @@ def is_probable_prime(number, rounds=32):
 def generate_prime(bit_length):
     """Nhiệm vụ chính: dùng duy nhất bộ sinh số nguyên tố tối ưu cho ứng dụng."""
     return generate_prime_optimized(bit_length)
-
-
-def generate_rsa_keypair(key_bits=512):
-    """Nhiệm vụ: gọi bộ sinh p, q rồi tính n, phi(n), e, d và đóng gói hai khóa RSA."""
-    if key_bits not in (512, 768, 1024, 2048):
-        raise ValueError("Chọn độ dài khóa 512, 768, 1024 hoặc 2048 bit.")
-    e = 65537
-    half_bits = key_bits // 2
-    while True:
-        p = generate_prime(half_bits)
-        q = generate_prime(key_bits - half_bits)
-        if p == q:
-            continue
-        n = p * q
-        if n.bit_length() != key_bits:
-            continue
-        phi = (p - 1) * (q - 1)
-        if gcd(e, phi) == 1:
-            break
-    d = modular_inverse(e, phi)
-    return {
-        "public_key": {"e": str(e), "n": str(n)},
-        "private_key": {"d": str(d), "n": str(n)},
-        "details": {"p": str(p), "q": str(q), "phi": str(phi), "bits": key_bits},
-    }
