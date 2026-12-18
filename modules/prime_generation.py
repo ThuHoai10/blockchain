@@ -12,11 +12,7 @@ SMALL_PRIMES = (
 
 
 def is_probable_prime_optimized(number, rounds=32, pow_function=mod_pow):
-    """Tên hàm: is_probable_prime_optimized.
-
-    Ý nghĩa: sàng các ước nhỏ trước, rồi dùng Miller–Rabin kiểm tra xác suất.
-    Đây là hàm kiểm tra được bộ sinh tối ưu gọi cho từng ứng viên.
-    """
+    # Hàm is_probable_prime_optimized: sàng ước nhỏ đến 97, rồi kiểm tra Miller–Rabin.
     if type(rounds) is not int or rounds < 1:
         raise ValueError("Số vòng Miller–Rabin phải là số nguyên dương.")
     if type(number) is not int or number < 2:
@@ -35,11 +31,7 @@ def is_probable_prime_optimized(number, rounds=32, pow_function=mod_pow):
 
 
 def _miller_rabin(number, rounds, pow_function):
-    """Tên hàm: _miller_rabin.
-
-    Ý nghĩa: thực hiện các vòng Miller–Rabin trên ứng viên đã qua sàng chia nhỏ;
-    trả False ngay khi tìm thấy cơ sở chứng minh ứng viên là hợp số.
-    """
+    # Hàm _miller_rabin: kiểm tra ứng viên đã qua sàng; trả False nếu chứng minh được là hợp số.
     # Phân tích n - 1 = d * 2^s với d lẻ để chạy các vòng Miller–Rabin.
     d = number - 1
     s = 0
@@ -64,11 +56,7 @@ def _miller_rabin(number, rounds, pow_function):
 
 
 def generate_prime_optimized_with_stats(bit_length, rounds=32):
-    """Tên hàm: generate_prime_optimized_with_stats.
-
-    Ý nghĩa: sinh ứng viên đúng độ dài bit, lọc và kiểm tra đến khi tìm thấy
-    số nguyên tố; trả về cả số nguyên tố lẫn số ứng viên đã thử để benchmark.
-    """
+    # Hàm generate_prime_optimized_with_stats: sinh số nguyên tố và trả thêm số ứng viên đã thử.
     if type(bit_length) is not int or bit_length < 16:
         raise ValueError("Độ dài số nguyên tố phải là số nguyên từ 16 bit trở lên.")
     if type(rounds) is not int or rounds < 1:
@@ -86,10 +74,6 @@ def generate_prime_optimized_with_stats(bit_length, rounds=32):
 
 
 def generate_prime_optimized(bit_length, rounds=32):
-    """Tên hàm: generate_prime_optimized.
-
-    Ý nghĩa: giao diện sinh số nguyên tố dùng trong ứng dụng; gọi hàm có thống kê
-    nhưng chỉ trả lại số nguyên tố, không đưa bộ đếm benchmark vào luồng website.
-    """
+    # Hàm generate_prime_optimized: sinh số nguyên tố cho ứng dụng, chỉ trả về giá trị prime.
     prime, _ = generate_prime_optimized_with_stats(bit_length, rounds)
     return prime

@@ -6,11 +6,7 @@ from modules.modular_arithmetic import mod_pow
 
 
 def is_probable_prime_reference(number, rounds=32):
-    """Tên hàm: is_probable_prime_reference.
-
-    Ý nghĩa: bản kiểm tra nguyên tố cơ bản để đối chứng; chỉ sàng các ước nhỏ
-    đến 37 rồi chạy Miller–Rabin, không được dùng trong luồng website.
-    """
+    # Hàm is_probable_prime_reference: bản đối chứng cơ bản, lọc ước nhỏ đến 37 rồi chạy Miller–Rabin.
     if number < 2:
         return False
     small_primes = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
@@ -40,11 +36,7 @@ def is_probable_prime_reference(number, rounds=32):
 
 
 def generate_prime_reference_with_stats(bit_length, rounds=32):
-    """Tên hàm: generate_prime_reference_with_stats.
-
-    Ý nghĩa: sinh số nguyên tố bằng thuật toán cơ bản và trả kèm số ứng viên
-    đã thử để benchmark so sánh với bộ sinh tối ưu.
-    """
+    # Hàm generate_prime_reference_with_stats: sinh bằng bản cơ bản và trả số ứng viên đã thử.
     if type(bit_length) is not int or bit_length < 16:
         raise ValueError("Độ dài số nguyên tố phải là số nguyên từ 16 bit trở lên.")
     candidate_count = 0

@@ -18,5 +18,5 @@ def is_probable_prime(number, rounds=32):
 
 
 def generate_prime(bit_length):
-    """Nhiệm vụ chính: dùng duy nhất bộ sinh số nguyên tố tối ưu cho ứng dụng."""
+    # Hàm generate_prime: điểm gọi tương thích, chuyển việc sinh số sang bản tối ưu.
     return generate_prime_optimized(bit_length)

@@ -9,11 +9,7 @@ from tests.reference_prime import generate_prime_reference_with_stats
 
 
 def measure(generator, bit_length, runs):
-    """Tên hàm: measure.
-
-    Ý nghĩa: chạy bộ sinh được truyền vào, đo thời gian từng lượt và thu số ứng
-    viên; trả về thời gian trung bình, trung vị và số ứng viên trung bình.
-    """
+    # Hàm measure: chạy bộ sinh nhiều lượt, đo thời gian và thống kê số ứng viên.
     durations = []
     candidate_counts = []
     for _ in range(runs):
@@ -29,11 +25,7 @@ def measure(generator, bit_length, runs):
 
 
 def main():
-    """Tên hàm: main.
-
-    Ý nghĩa: đọc độ dài bit/số lượt từ dòng lệnh, đo bản cơ bản và bản tối ưu,
-    sau đó in bảng so sánh cùng hệ số tăng tốc dùng làm số liệu Chương 5.
-    """
+    # Hàm main: đọc cấu hình, so sánh benchmark hai phiên bản và in số liệu Chương 5.
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bits", type=int, default=256, help="Số bit mỗi số nguyên tố (mặc định 256).")
     parser.add_argument("--runs", type=int, default=20, help="Số lần lặp cho mỗi phiên bản (mặc định 20).")
