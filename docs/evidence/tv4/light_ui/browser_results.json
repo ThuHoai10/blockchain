@@ -1,0 +1,93 @@
+{
+  "created_at": "2026-12-18T23:21:07.119992+07:00",
+  "tests": [
+    {
+      "command": [
+        "C:\\Users\\Admin\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-x86_64-none\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/test_ui.js",
+        "tests/test_primality_ui.js"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "key_checks": [
+    {
+      "bits": 512,
+      "matches": true,
+      "key_info": "p · 256 bit\nq · 256 bit\nn · 512 bit",
+      "clipboard_roundtrip": true
+    },
+    {
+      "bits": 768,
+      "matches": true,
+      "key_info": "p · 384 bit\nq · 384 bit\nn · 768 bit",
+      "clipboard_roundtrip": true
+    },
+    {
+      "bits": 1024,
+      "matches": true,
+      "key_info": "p · 512 bit\nq · 512 bit\nn · 1024 bit",
+      "clipboard_roundtrip": true
+    },
+    {
+      "bits": 2048,
+      "matches": true,
+      "key_info": "p · 1024 bit\nq · 1024 bit\nn · 2048 bit",
+      "clipboard_roundtrip": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "horizontal_overflow": false
+    }
+  ],
+  "reused_running_server": true,
+  "clipboard_denial_handled": true,
+  "rsa_external_requests": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+  ],
+  "unexpected_console_errors": [],
+  "page_errors": [],
+  "primality_computed_styles_unchanged": true,
+  "primality_regression": true,
+  "browser_version": "159.0.8154.110"
+}

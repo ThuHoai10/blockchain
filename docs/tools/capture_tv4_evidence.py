@@ -93,7 +93,7 @@ def main():
                         shot("03_encrypt_vietnamese.png")
                     page.fill("#message", "Ô nhập đã thay đổi sau mã hóa")
                     page.click("#decrypt")
-                    expect(page.locator("#match-result")).to_have_text("Khớp với thông điệp ban đầu", timeout=60000)
+                    expect(page.locator("#match-result")).to_contain_text("khớp với thông điệp ban đầu", timeout=60000)
                     expect(page.locator("#plaintext")).to_have_text(message)
                     report["browser_checks"].append({"key_bits": bits, "key_info": page.locator("#key-info").inner_text(),
                         "message": message, "metrics": page.locator(".rsa-metrics table").inner_text(), "matches": True})
@@ -109,6 +109,8 @@ def main():
                 shot("06_invalid_message.png")
                 # Kiểm tra không tràn theo chiều ngang trên màn hình điện thoại.
                 page.set_viewport_size({"width": 390, "height": 844})
+                if page.locator("#private-values").is_hidden():
+                    page.click("#toggle-private")
                 page.locator("#private-n").scroll_into_view_if_needed()
                 expect(page.locator("#private-n")).not_to_be_empty()
                 page.evaluate("window.scrollTo(0, 0)")

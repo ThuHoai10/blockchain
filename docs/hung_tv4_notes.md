@@ -1,5 +1,8 @@
 # Bàn giao TV4 — Dương Văn Hưng
 
+Các mục 1–18 ghi nhận đợt hoàn thiện module/API/benchmark. **Mục 19** ghi nhận
+giao diện Light Dashboard mới nhất, thay cho giao diện tối trong ảnh đợt trước.
+
 ## 1. Thành viên và mốc mã nguồn
 
 - Nhóm 5, đề tài: Viết chương trình sinh số nguyên tố lớn và tạo cặp khóa RSA.
@@ -305,8 +308,7 @@ Danh mục 12 ảnh trình duyệt và 2 log thực nằm ở `docs/evidence/tv4
 - `f571e23` — `fix(tv4): validate RSA requests and complete demo metrics`.
 - `0ebfe9c` — `test(tv4): expand crypto API and UI regression coverage`.
 - `b22f92a` — `perf(tv4): add reproducible RSA crypto benchmarks`.
-- Commit tài liệu/ảnh có tiêu đề `docs(tv4): add measured results diagrams and browser evidence`.
-  Tra hash bằng `git log -1 --format=%h -- docs/hung_tv4_notes.md`; không tự ghi hash của commit chứa chính file này.
+- `0252254` — `docs(tv4): add measured results diagrams and browser evidence`.
 
 Mục 3.3.4 nên trình bày hợp đồng hai hàm, chuyển UTF-8, công thức RSA từng byte, kiểm tra lỗi,
 ví dụ 65 ↔ 2790 và sơ đồ mã hóa/giải mã; tham chiếu test_crypto.
@@ -318,3 +320,110 @@ Mục 3.4.2 nên trình bày bố cục được tích hợp từ demo nhóm, qu
 BigInt, bảng số liệu, biểu đồ CSS, xử lý lỗi/sao chép và sơ đồ tuần tự; chèn ảnh sinh khóa,
 ảnh round-trip và bảng metrics. Các số liệu benchmark ở mục 15 có thể dùng làm dữ liệu dẫn chứng,
 đồng thời ghi phương pháp đo và hạn chế khi ghép sang chương đánh giá thực nghiệm của nhóm.
+
+## 19. Cải tiến UI/UX: RSA Light Dashboard
+
+### Phạm vi và hướng thiết kế
+
+Thực hiện tiếp trên `feature/hung-chapter3-completion` vì PR #4 vẫn đang chờ review.
+Giữ nguyên toàn bộ commit đợt trước; không tạo PR trùng lặp.
+Thiết kế sáng phục vụ demo và trình chiếu: nền #F4F7FB, panel trắng, xanh dương #2563EB,
+chữ chính #172033, thành công xanh lá và lỗi/cảnh báo có màu riêng.
+Các màu được khai báo bằng CSS variables; font hệ thống Segoe UI/sans-serif hỗ trợ tiếng Việt.
+Không thêm framework, font ngoài hoặc dependency mạng cho trang RSA.
+
+Tham khảo ngày 18/12/2026:
+
+- [Tabler repository](https://github.com/tabler/tabler) và [dashboard demo](https://preview.tabler.io/): tham khảo phân cấp nội dung, spacing, khối số liệu và bảng.
+- [Bootstrap repository](https://github.com/twbs/bootstrap) và [Dashboard example](https://getbootstrap.com/docs/5.3/examples/dashboard/): tham khảo điều hướng gọn, bố cục responsive.
+- [Bootstrap Forms](https://getbootstrap.com/docs/5.3/forms/overview/): tham khảo nhãn, hướng dẫn nhập, trạng thái disabled và khả năng tiếp cận điều khiển.
+
+Chỉ tham khảo nguyên tắc bố cục; HTML/CSS là thiết kế riêng cho luồng RSA của nhóm,
+không sao chép template hay đưa Bootstrap/Tabler vào ứng dụng.
+
+### Bố cục và trải nghiệm sử dụng
+
+1. Thanh điều hướng trắng, tên RSA Lab và đường dẫn RSA/Primality Test giữ nguyên đích.
+2. Tiêu đề gọn và các liên kết bước: sinh khóa → mã hóa/giải mã → quan sát kết quả.
+3. Sinh khóa ở vị trí đầu; chọn bit, nút sinh, thời gian và bit p/q/n nằm cùng khu vực.
+4. Khóa công khai và khóa riêng cân đối; khóa riêng được thu gọn mặc định, có nút hiện/ẩn với aria-expanded. Đây chỉ là thao tác hiển thị, không phải bảo vệ khóa trong trình duyệt.
+5. Vùng nhập và vùng bản mã/văn bản khôi phục đặt cạnh nhau trên desktop, xếp dọc trên mobile.
+6. Bộ đếm trực tiếp dùng Array.from để đếm code point và TextEncoder để đếm byte UTF-8. Đây là số liệu ô nhập hiện tại; bảng thực nghiệm tiếp tục dùng metrics backend của thông điệp đã mã hóa.
+7. Bản mã có vùng cuộn và nút mở rộng/thu gọn, không cắt số hoặc làm tròn. Sao chép lấy đầy đủ danh sách chuỗi gốc.
+8. Đối chiếu có dấu tích và thông báo “Thông điệp khôi phục khớp với thông điệp ban đầu.”; không khớp có dấu !, nền cảnh báo và không báo thành công.
+9. Thẻ số liệu lớn hiển thị bit khóa, thời gian mã hóa/giải mã; bảng chứa byte, code point, phần tử bản mã, sinh khóa, tổng và đối chiếu.
+10. Biểu đồ CSS dùng xanh dương cho mã hóa, xanh lá cho giải mã; cùng thang đo, tỷ lệ không áp mức tối thiểu giả cho thanh nhỏ.
+11. Thông báo trạng thái dễ thấy khi cuộn, xử lý lỗi API/mạng/clipboard; khóa các thao tác không tương thích khi bận. Các nút có aria-busy, focus rõ và nhãn tiếng Việt.
+12. Có liên kết bỏ qua điều hướng, cấu trúc heading/label/region cho bàn phím và công nghệ hỗ trợ. Giữ cảnh báo RSA textbook học tập.
+
+### File thay đổi
+
+| File | Thay đổi |
+|---|---|
+| `index.html` | Tổ chức lại dashboard sáng, giữ ID và luồng API, thêm nhãn/điều khiển UX |
+| `static/rsa-light.css` (mới) | CSS chỉ dành cho `.rsa-demo`, không import tài nguyên ngoài |
+| `static/app.js` | Đếm văn bản, ẩn/hiện khóa, mở rộng bản mã, đối chiếu rõ ràng, trạng thái và aria |
+| `tests/test_ui.js` | Giữ mục tiêu test cũ, cập nhật thông báo mới; bổ sung 4 test UX |
+| `docs/tools/capture_rsa_light_ui.py` (mới) | Kiểm tra Chrome và tạo 9 ảnh trong thư mục riêng |
+| `docs/tools/capture_tv4_evidence.py` | Điều chỉnh selector/thông báo để công cụ cũ vẫn tương thích giao diện mới |
+| `docs/evidence/tv4/light_ui/` (mới) | 9 ảnh, README, JSON trình duyệt và 2 log kiểm thử |
+| `docs/hung_tv4_notes.md` | Mục bàn giao UI/UX này |
+
+`static/style.css` và toàn bộ stylesheet/HTML/JavaScript Primality Test được giữ nguyên.
+RSA chỉ nạp stylesheet mới; không có xung đột cascade với TV2. Computed styles của mọi phần tử
+trang TV2 trước/sau được đối chiếu trên Chrome ở 1440×900 và không thay đổi.
+Không sửa `server.py`, `rsa_core.py`, các module mật mã, thuật toán, định dạng API hoặc bộ benchmark.
+Giá trị n/p/q/d và bản mã tiếp tục ở dạng chuỗi/BigInt, không đổi sang JavaScript Number.
+
+### Kiểm thử thực tế
+
+- Baseline trước cải tiến UI: 56 Python và 10 JavaScript test đạt.
+- Sau cải tiến: **56 Python, 14 JavaScript test đạt; 0 lỗi, 0 bỏ qua**.
+- Trong quá trình chạy có một lần lỗi kết nối Windows WinError 10053 ở test API 404 vốn có. Test riêng và toàn bộ suite chạy lại đều đạt; không sửa backend hoặc bỏ test để che lỗi.
+- Chrome headless: round-trip thật cả 512/768/1024/2048 bit với tiếng Việt, emoji và nhiều dòng; bit p/q/n và các bộ đếm đúng.
+- Sao chép khóa công khai/riêng, bản mã và văn bản được đọc lại từ clipboard thật. Windows có thể đổi LF thành CRLF; chỉ test clipboard chuẩn hóa khác biệt xuống dòng này.
+- Đã kiểm tra nút ẩn/hiện, mở rộng/thu gọn, thông điệp sau giải mã khớp dù ô nhập đã sửa, lỗi chuỗi rỗng xóa dữ liệu cũ, nhánh lỗi clipboard bị từ chối.
+- Không có request bên ngoài localhost ở RSA. Không có pageerror; console HTTP 400 của case nhập rỗng là có chủ đích, không phải lỗi JavaScript.
+- Responsive: 1920×1080, 1440×900, 1366×768, 768×1024, 390×844 và 375×812; không tràn ngang ngay cả khi hiện khóa riêng 2048 bit.
+- Điều hướng TV2 đúng, 1009/561 cho kết quả nguyên tố xác suất/hợp số. Kiểu hiển thị TV2 không đổi.
+- Đã quan sát ảnh desktop, mobile, lỗi và kết quả khớp; ảnh gốc có độ phân giải đủ đưa vào báo cáo.
+
+### Ảnh và cách tái tạo
+
+Tất cả ảnh mới nằm ở `docs/evidence/tv4/light_ui/`:
+
+- `01_initial_dashboard.png`.
+- `02_key_generation.png`.
+- `03_encryption.png`.
+- `04_decryption_success.png`.
+- `05_experiment_metrics.png`.
+- `06_timing_chart.png`.
+- `07_error_handling.png`.
+- `08_mobile_layout.png`.
+- `09_full_dashboard.png`.
+
+Chi tiết hình, phiên bản Chrome, timestamp, kết quả và log được lưu trong README/JSON/text cùng thư mục.
+Ảnh cũ trong `docs/evidence/tv4/` và toàn bộ biểu đồ benchmark không bị ghi đè.
+
+```powershell
+$env:PYTHONUTF8='1'
+python server.py
+# Mở http://127.0.0.1:8000/ ; Ctrl+F5 nếu trình duyệt còn giữ giao diện cũ.
+```
+
+```powershell
+python -m unittest discover -v
+node --test tests/test_ui.js tests/test_primality_ui.js
+python docs/tools/capture_rsa_light_ui.py
+```
+
+Công cụ chụp dùng dependency Playwright tùy chọn trong requirements_tv4.txt đã có;
+cần Chrome hoặc truyền --browser. Nó dùng lại server cổng 8000 nếu repo đang chạy,
+hoặc tự khởi động entry point rồi chỉ dừng server do nó tạo. Ưu tiên công cụ mới để giữ bộ ảnh cũ.
+
+Giới hạn: mới kiểm tra Chrome headless; chưa kiểm tra Safari/Firefox và trình đọc màn hình chuyên dụng.
+Thời gian, khóa và bản mã trong ảnh là dữ liệu từng lần chạy, không phải số liệu chuẩn hiệu năng.
+HTML vẫn giới hạn nhập 160 đơn vị UTF-16 như trước; đây không phải giới hạn thuật toán.
+
+Các commit UI có thể tra bằng `git log --oneline 0252254..HEAD`.
+PR #4 được cập nhật qua push nhánh đang mở; chờ nhóm trưởng review và quyết định merge.
