@@ -12,7 +12,11 @@ SMALL_PRIMES = (
 
 
 def is_probable_prime_optimized(number, rounds=32, pow_function=mod_pow):
-    """Nhiệm vụ: loại nhanh ứng viên chia hết cho số nhỏ rồi kiểm tra Miller–Rabin."""
+    """Tên hàm: is_probable_prime_optimized.
+
+    Ý nghĩa: sàng các ước nhỏ trước, rồi dùng Miller–Rabin kiểm tra xác suất.
+    Đây là hàm kiểm tra được bộ sinh tối ưu gọi cho từng ứng viên.
+    """
     if type(rounds) is not int or rounds < 1:
         raise ValueError("Số vòng Miller–Rabin phải là số nguyên dương.")
     if type(number) is not int or number < 2:
@@ -31,7 +35,11 @@ def is_probable_prime_optimized(number, rounds=32, pow_function=mod_pow):
 
 
 def _miller_rabin(number, rounds, pow_function):
-    """Chạy các vòng Miller–Rabin sau khi số ứng viên đã qua bộ lọc chia nhỏ."""
+    """Tên hàm: _miller_rabin.
+
+    Ý nghĩa: thực hiện các vòng Miller–Rabin trên ứng viên đã qua sàng chia nhỏ;
+    trả False ngay khi tìm thấy cơ sở chứng minh ứng viên là hợp số.
+    """
     # Phân tích n - 1 = d * 2^s với d lẻ để chạy các vòng Miller–Rabin.
     d = number - 1
     s = 0
@@ -40,7 +48,9 @@ def _miller_rabin(number, rounds, pow_function):
         s += 1
 
     for _ in range(rounds):
+        # Chọn cơ sở ngẫu nhiên a trong [2, n - 2] cho vòng Miller–Rabin này.
         witness = secrets.randbelow(number - 3) + 2
+        # Tính a^d mod n bằng phép lũy thừa modulo tự cài đặt.
         value = pow_function(witness, d, number)
         if value == 1 or value == number - 1:
             continue
@@ -54,7 +64,11 @@ def _miller_rabin(number, rounds, pow_function):
 
 
 def generate_prime_optimized_with_stats(bit_length, rounds=32):
-    """Nhiệm vụ: sinh ứng viên lẻ ngẫu nhiên và đếm số lần lọc đến khi tìm được số nguyên tố."""
+    """Tên hàm: generate_prime_optimized_with_stats.
+
+    Ý nghĩa: sinh ứng viên đúng độ dài bit, lọc và kiểm tra đến khi tìm thấy
+    số nguyên tố; trả về cả số nguyên tố lẫn số ứng viên đã thử để benchmark.
+    """
     if type(bit_length) is not int or bit_length < 16:
         raise ValueError("Độ dài số nguyên tố phải là số nguyên từ 16 bit trở lên.")
     if type(rounds) is not int or rounds < 1:
@@ -65,12 +79,17 @@ def generate_prime_optimized_with_stats(bit_length, rounds=32):
         candidate = secrets.randbits(bit_length)
         # Ép bit cao nhất và bit thấp nhất để có đúng độ dài và là số lẻ.
         candidate |= (1 << (bit_length - 1)) | 1
+        # Đếm mọi ứng viên đã được tạo, kể cả ứng viên bị sàng loại ngay.
         candidate_count += 1
         if is_probable_prime_optimized(candidate, rounds):
             return candidate, candidate_count
 
 
 def generate_prime_optimized(bit_length, rounds=32):
-    """Nhiệm vụ: sinh số nguyên tố tối ưu dùng trong ứng dụng, chỉ trả về số nguyên tố."""
+    """Tên hàm: generate_prime_optimized.
+
+    Ý nghĩa: giao diện sinh số nguyên tố dùng trong ứng dụng; gọi hàm có thống kê
+    nhưng chỉ trả lại số nguyên tố, không đưa bộ đếm benchmark vào luồng website.
+    """
     prime, _ = generate_prime_optimized_with_stats(bit_length, rounds)
     return prime
