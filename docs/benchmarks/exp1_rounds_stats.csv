@@ -1,0 +1,5 @@
+﻿group,samples,k_requested,median_rounds,mean_rounds,min_rounds,max_rounds,stop_round1_pct
+Số nguyên tố 256-bit (có sàng ≤ 97),31,40,40,40,40,40,0.0
+Hợp số lẻ ngẫu nhiên 256-bit (không sàng),200,40,1.0,1,1,1,100.0
+"Số Carmichael (561..6601, không sàng)",155,40,1,1.05,1,3,96.13
+"Giả nguyên tố mạnh cơ sở 2 (2047, 3277, 4033, không sàng)",93,40,1,1.08,1,3,93.55

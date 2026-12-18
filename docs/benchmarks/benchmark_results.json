@@ -1,0 +1,263 @@
+{
+  "environment": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 94 Stepping 3, GenuineIntel",
+    "cpu_count": 8,
+    "python_version": "3.13.14",
+    "runs_per_config": 31
+  },
+  "exp1_rounds_stats": [
+    {
+      "group": "Số nguyên tố 256-bit (có sàng ≤ 97)",
+      "samples": 31,
+      "k_requested": 40,
+      "median_rounds": 40,
+      "mean_rounds": 40,
+      "min_rounds": 40,
+      "max_rounds": 40,
+      "stop_round1_pct": 0.0
+    },
+    {
+      "group": "Hợp số lẻ ngẫu nhiên 256-bit (không sàng)",
+      "samples": 200,
+      "k_requested": 40,
+      "median_rounds": 1.0,
+      "mean_rounds": 1,
+      "min_rounds": 1,
+      "max_rounds": 1,
+      "stop_round1_pct": 100.0
+    },
+    {
+      "group": "Số Carmichael (561..6601, không sàng)",
+      "samples": 155,
+      "k_requested": 40,
+      "median_rounds": 1,
+      "mean_rounds": 1.05,
+      "min_rounds": 1,
+      "max_rounds": 3,
+      "stop_round1_pct": 96.13
+    },
+    {
+      "group": "Giả nguyên tố mạnh cơ sở 2 (2047, 3277, 4033, không sàng)",
+      "samples": 93,
+      "k_requested": 40,
+      "median_rounds": 1,
+      "mean_rounds": 1.08,
+      "min_rounds": 1,
+      "max_rounds": 3,
+      "stop_round1_pct": 93.55
+    }
+  ],
+  "exp2_bit_sizes": [
+    {
+      "bits": 64,
+      "k": 40,
+      "runs": 31,
+      "prime_median_ms": 1.7514,
+      "prime_mean_ms": 1.8886,
+      "prime_min_ms": 1.6719,
+      "prime_max_ms": 2.7173,
+      "semiprime_median_ms": 0.0489,
+      "semiprime_mean_ms": 0.0549
+    },
+    {
+      "bits": 128,
+      "k": 40,
+      "runs": 31,
+      "prime_median_ms": 4.3063,
+      "prime_mean_ms": 4.4109,
+      "prime_min_ms": 2.9555,
+      "prime_max_ms": 6.0105,
+      "semiprime_median_ms": 0.1299,
+      "semiprime_mean_ms": 0.1427
+    },
+    {
+      "bits": 256,
+      "k": 40,
+      "runs": 31,
+      "prime_median_ms": 11.9573,
+      "prime_mean_ms": 12.9006,
+      "prime_min_ms": 9.0682,
+      "prime_max_ms": 23.0699,
+      "semiprime_median_ms": 0.5621,
+      "semiprime_mean_ms": 0.526
+    },
+    {
+      "bits": 512,
+      "k": 40,
+      "runs": 31,
+      "prime_median_ms": 50.8478,
+      "prime_mean_ms": 52.7668,
+      "prime_min_ms": 45.4423,
+      "prime_max_ms": 75.2256,
+      "semiprime_median_ms": 1.2496,
+      "semiprime_mean_ms": 1.3064
+    },
+    {
+      "bits": 1024,
+      "k": 40,
+      "runs": 31,
+      "prime_median_ms": 252.0808,
+      "prime_mean_ms": 254.8329,
+      "prime_min_ms": 229.3054,
+      "prime_max_ms": 284.6807,
+      "semiprime_median_ms": 6.3285,
+      "semiprime_mean_ms": 6.3883
+    },
+    {
+      "bits": 2048,
+      "k": 40,
+      "runs": 31,
+      "prime_median_ms": 1670.168,
+      "prime_mean_ms": 1711.8222,
+      "prime_min_ms": 1550.5739,
+      "prime_max_ms": 2012.0537,
+      "semiprime_median_ms": 37.9288,
+      "semiprime_mean_ms": 39.1143
+    }
+  ],
+  "exp3_rounds_k": [
+    {
+      "bits": 512,
+      "k": 1,
+      "runs": 31,
+      "median_ms": 1.1512,
+      "mean_ms": 1.2578,
+      "min_ms": 1.0077,
+      "max_ms": 1.9893,
+      "max_error_formula": "4^(-1)",
+      "max_error_sci": "2.50e-01"
+    },
+    {
+      "bits": 512,
+      "k": 5,
+      "runs": 31,
+      "median_ms": 7.091,
+      "mean_ms": 7.0756,
+      "min_ms": 4.9952,
+      "max_ms": 11.7535,
+      "max_error_formula": "4^(-5)",
+      "max_error_sci": "9.77e-04"
+    },
+    {
+      "bits": 512,
+      "k": 10,
+      "runs": 31,
+      "median_ms": 12.4632,
+      "mean_ms": 12.8194,
+      "min_ms": 10.2691,
+      "max_ms": 17.4712,
+      "max_error_formula": "4^(-10)",
+      "max_error_sci": "9.54e-07"
+    },
+    {
+      "bits": 512,
+      "k": 20,
+      "runs": 31,
+      "median_ms": 24.1197,
+      "mean_ms": 25.9854,
+      "min_ms": 22.3019,
+      "max_ms": 34.3211,
+      "max_error_formula": "4^(-20)",
+      "max_error_sci": "9.09e-13"
+    },
+    {
+      "bits": 512,
+      "k": 40,
+      "runs": 31,
+      "median_ms": 54.981,
+      "mean_ms": 54.881,
+      "min_ms": 46.2641,
+      "max_ms": 71.9831,
+      "max_error_formula": "4^(-40)",
+      "max_error_sci": "8.27e-25"
+    },
+    {
+      "bits": 1024,
+      "k": 1,
+      "runs": 31,
+      "median_ms": 7.3067,
+      "mean_ms": 7.148,
+      "min_ms": 5.5348,
+      "max_ms": 8.2934,
+      "max_error_formula": "4^(-1)",
+      "max_error_sci": "2.50e-01"
+    },
+    {
+      "bits": 1024,
+      "k": 5,
+      "runs": 31,
+      "median_ms": 29.9326,
+      "mean_ms": 33.4037,
+      "min_ms": 27.8784,
+      "max_ms": 79.8955,
+      "max_error_formula": "4^(-5)",
+      "max_error_sci": "9.77e-04"
+    },
+    {
+      "bits": 1024,
+      "k": 10,
+      "runs": 31,
+      "median_ms": 60.8362,
+      "mean_ms": 65.8684,
+      "min_ms": 57.0528,
+      "max_ms": 86.6999,
+      "max_error_formula": "4^(-10)",
+      "max_error_sci": "9.54e-07"
+    },
+    {
+      "bits": 1024,
+      "k": 20,
+      "runs": 31,
+      "median_ms": 119.7608,
+      "mean_ms": 124.8261,
+      "min_ms": 113.1166,
+      "max_ms": 157.353,
+      "max_error_formula": "4^(-20)",
+      "max_error_sci": "9.09e-13"
+    },
+    {
+      "bits": 1024,
+      "k": 40,
+      "runs": 31,
+      "median_ms": 257.6223,
+      "mean_ms": 257.4274,
+      "min_ms": 230.8807,
+      "max_ms": 307.559,
+      "max_error_formula": "4^(-40)",
+      "max_error_sci": "8.27e-25"
+    }
+  ],
+  "exp4_small_prime_sieve": [
+    {
+      "bits": 256,
+      "candidates": 100,
+      "runs": 31,
+      "filtered_by_sieve": 68,
+      "filtered_pct": 68.0,
+      "no_sieve_median_ms": 88.8498,
+      "with_sieve_median_ms": 65.9695,
+      "speedup_x": 1.35
+    },
+    {
+      "bits": 512,
+      "candidates": 100,
+      "runs": 31,
+      "filtered_by_sieve": 75,
+      "filtered_pct": 75.0,
+      "no_sieve_median_ms": 168.159,
+      "with_sieve_median_ms": 76.5227,
+      "speedup_x": 2.2
+    },
+    {
+      "bits": 1024,
+      "candidates": 100,
+      "runs": 31,
+      "filtered_by_sieve": 78,
+      "filtered_pct": 78.0,
+      "no_sieve_median_ms": 899.9521,
+      "with_sieve_median_ms": 404.1989,
+      "speedup_x": 2.23
+    }
+  ]
+}
