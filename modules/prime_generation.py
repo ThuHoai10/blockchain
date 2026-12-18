@@ -1,58 +1,8 @@
-"""Sinh và kiểm tra số nguyên tố bằng các bước lọc tối ưu cho RSA demo."""
+"""Sinh ứng viên số nguyên và dùng mô-đun kiểm tra nguyên tố dùng chung."""
 
 import secrets
 
-from .modular_arithmetic import mod_pow
-
-# Lọc các hợp số nhỏ trước khi chạy Miller–Rabin tốn nhiều phép lũy thừa modulo.
-SMALL_PRIMES = (
-    3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41,
-    43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97,
-)
-
-
-def is_probable_prime_optimized(number, rounds=32, pow_function=mod_pow):
-    # Hàm is_probable_prime_optimized: sàng ước nhỏ đến 97, rồi kiểm tra Miller–Rabin.
-    if type(rounds) is not int or rounds < 1:
-        raise ValueError("Số vòng Miller–Rabin phải là số nguyên dương.")
-    if type(number) is not int or number < 2:
-        return False
-    if number == 2:
-        return True
-    if number % 2 == 0:
-        return False
-    for prime in SMALL_PRIMES:
-        if number == prime:
-            return True
-        if number % prime == 0:
-            return False
-
-    return _miller_rabin(number, rounds, pow_function)
-
-
-def _miller_rabin(number, rounds, pow_function):
-    # Hàm _miller_rabin: kiểm tra ứng viên đã qua sàng; trả False nếu chứng minh được là hợp số.
-    # Phân tích n - 1 = d * 2^s với d lẻ để chạy các vòng Miller–Rabin.
-    d = number - 1
-    s = 0
-    while d % 2 == 0:
-        d //= 2
-        s += 1
-
-    for _ in range(rounds):
-        # Chọn cơ sở ngẫu nhiên a trong [2, n - 2] cho vòng Miller–Rabin này.
-        witness = secrets.randbelow(number - 3) + 2
-        # Tính a^d mod n bằng phép lũy thừa modulo tự cài đặt.
-        value = pow_function(witness, d, number)
-        if value == 1 or value == number - 1:
-            continue
-        for _ in range(s - 1):
-            value = (value * value) % number
-            if value == number - 1:
-                break
-        else:
-            return False
-    return True
+from .primality_test import is_probable_prime
 
 
 def generate_prime_optimized_with_stats(bit_length, rounds=32):
@@ -69,7 +19,8 @@ def generate_prime_optimized_with_stats(bit_length, rounds=32):
         candidate |= (1 << (bit_length - 1)) | 1
         # Đếm mọi ứng viên đã được tạo, kể cả ứng viên bị sàng loại ngay.
         candidate_count += 1
-        if is_probable_prime_optimized(candidate, rounds):
+        # Dùng chung bộ lọc số nhỏ và Miller–Rabin do mô-đun primality_test cung cấp.
+        if is_probable_prime(candidate, k=rounds, use_small_primes=True):
             return candidate, candidate_count
 
 

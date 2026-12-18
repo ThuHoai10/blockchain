@@ -16,7 +16,7 @@ Mở http://127.0.0.1:8000 trên trình duyệt. Dừng bằng `Ctrl+C`.
 
 ## Thuật toán tự cài đặt
 
-- Module `modules/prime_generation.py` là bộ sinh duy nhất được tích hợp ứng dụng: lọc ứng viên bằng các số nguyên tố nhỏ đến 97 trước Miller–Rabin 32 vòng.
+- Module `modules/prime_generation.py` là bộ sinh duy nhất được tích hợp ứng dụng; module này gọi bộ kiểm tra dùng chung trong `modules/primality_test.py`, nơi lọc các ước nguyên tố nhỏ đến 97 trước Miller–Rabin.
 - Lũy thừa modulo bằng bình phương và nhân.
 - Euclid và Euclid mở rộng; nghịch đảo modulo.
 - Sinh hai số nguyên tố p, q, rồi tính n = pq, φ(n) = (p−1)(q−1), e = 65537 và d = e⁻¹ mod φ(n).
@@ -41,6 +41,7 @@ Thay `--bits` và `--runs` để đo cấu hình khác. Khi đưa số liệu v�
 ## Phần TV4 — Dương Văn Hưng
 
 - `modules/modular_arithmetic.py`: `mod_pow`, bình phương và nhân; thời gian O(log exponent), giảm modulo mỗi bước.
+- `modules/primality_test.py`: Miller–Rabin dùng chung cho API kiểm tra số nguyên tố và bộ sinh RSA.
 - `modules/rsa_crypto.py`: `encrypt_text` và `decrypt_text`, RSA theo byte UTF-8.
 - `rsa_core.py` tiếp tục cung cấp các import cũ; Miller–Rabin và RSA dùng chung `mod_pow`.
 - Khóa là dictionary chứa `n`, `e` hoặc `d` dạng chuỗi số thập phân. Bản mã là danh sách chuỗi số thập phân, mỗi số trong `[0, n)`. Giải mã cũng nhận phần tử số nguyên.
