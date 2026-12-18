@@ -1,0 +1,4 @@
+﻿bits,candidates,runs,filtered_by_sieve,filtered_pct,no_sieve_median_ms,with_sieve_median_ms,speedup_x
+256,100,31,68,68.0,88.8498,65.9695,1.35
+512,100,31,75,75.0,168.159,76.5227,2.2
+1024,100,31,78,78.0,899.9521,404.1989,2.23

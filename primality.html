@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RSA Lab — Kiểm tra số nguyên tố Miller-Rabin</title>
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="stylesheet" href="static/primality.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">R</span> RSA <span class="brand-muted">LAB</span></a>
+    <nav class="topnav" aria-label="Điều hướng chính">
+      <a class="nav-link" href="index.html">RSA Demo</a>
+      <a class="nav-link active" href="primality.html">Primality Test</a>
+    </nav>
+    <span class="top-note"><i></i> FR-02 · MILLER-RABIN</span>
+  </header>
+
+  <main>
+    <section class="hero primality-hero">
+      <div class="eyebrow"><span></span> KIỂM TRA TÍNH NGUYÊN TỐ XÁC SUẤT</div>
+      <h1>Thuật toán<br><em>Miller-Rabin.</em></h1>
+      <p>Phân tích <em>n − 1 = 2<sup>s</sup> · d</em>, kiểm tra từng vòng với cơ sở ngẫu nhiên <em>a ∈ [2, n − 2]</em> bằng lũy thừa modulo tự cài đặt <code>mod_pow</code>.</p>
+      <div class="hero-meta">
+        <span>01 / PHÂN TÍCH s, d</span>
+        <span>02 / CHI TIẾT TỪNG VÒNG</span>
+        <span>03 / HỖ TRỢ ĐẾN 2048+ BIT</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">CHỨC NĂNG FR-02</div>
+          <h2>Kiểm tra tính nguyên tố</h2>
+        </div>
+        <div class="status"><span id="pt-status-dot"></span><span id="pt-status-text">Sẵn sàng kiểm tra</span></div>
+      </div>
+
+      <div class="primality-grid">
+        <section class="card">
+          <div class="card-title">
+            <span class="step">01</span>
+            <div>
+              <h3>Nhập số nguyên &amp; tham số</h3>
+              <p>Hỗ trợ số nguyên rất lớn dạng chuỗi thập phân</p>
+            </div>
+          </div>
+
+          <label for="number-input">SỐ NGUYÊN CẦN KIỂM TRA (n)</label>
+          <textarea id="number-input" class="number-input" placeholder="Nhập số nguyên, ví dụ: 61, 561, 2047 hoặc số nguyên tố 1024 bit...">170141183460469231731687303715884105727</textarea>
+
+          <div class="preset-row" aria-label="Ví dụ nhanh">
+            <button type="button" class="preset-btn" data-sample="61">p = 61 (NT mẫu)</button>
+            <button type="button" class="preset-btn" data-sample="561">561 (Carmichael)</button>
+            <button type="button" class="preset-btn" data-sample="2047">2047 (Giả NT cơ sở 2)</button>
+            <button type="button" class="preset-btn" data-sample="170141183460469231731687303715884105727">2¹²⁷ − 1</button>
+            <button type="button" class="preset-btn" data-sample="6864797660130609714981900799081393217269435300143305409394463459185543183397656052122559640661454554977296311391480858037121987999716643812574028291115057151">2⁵²¹ − 1</button>
+          </div>
+
+          <div class="controls-row">
+            <div>
+              <label for="rounds-input">SỐ VÒNG k (1 – 200)</label>
+              <input id="rounds-input" class="rounds-input" type="number" min="1" max="200" step="1" value="40">
+            </div>
+            <label class="toggle-wrap" for="small-primes-toggle">
+              <input id="small-primes-toggle" type="checkbox" checked>
+              <span>Lọc nhanh số nguyên tố nhỏ (≤ 97)</span>
+            </label>
+          </div>
+
+          <button id="check-primality" class="button primary" type="button">
+            <span>✳</span> Kiểm tra tính nguyên tố <b>→</b>
+          </button>
+          <p class="hint">Mẹo: Bỏ chọn “Lọc nhanh” khi nhập 561 hoặc 2047 để quan sát trực tiếp vòng Miller-Rabin phát hiện cơ sở làm chứng.</p>
+          <div id="primality-error" class="error-banner hidden" role="alert"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">
+            <span class="step">02</span>
+            <div>
+              <h3>Kết quả &amp; phân tích n − 1 = 2ˢ · d</h3>
+              <p>Xác suất sai lý thuyết tối đa 4⁻ᵏ với số nguyên tố xác suất</p>
+            </div>
+          </div>
+
+          <div id="verdict-box" class="verdict-box">
+            <span id="verdict-badge" class="verdict-badge">Chưa kiểm tra</span>
+            <p id="verdict-reason" class="verdict-reason">Nhập số nguyên n, chọn số vòng k và nhấn “Kiểm tra tính nguyên tố”.</p>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-item">
+              <span class="metric-label">KÍCH THƯỚC BIT</span>
+              <div id="metric-bits" class="metric-value">—</div>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">THỜI GIAN CHẠY</span>
+              <div id="metric-time" class="metric-value">—</div>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">THAM SỐ s</span>
+              <div id="metric-s" class="metric-value">—</div>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">SỐ VÒNG THỰC TẾ</span>
+              <div id="metric-rounds" class="metric-value">—</div>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">CƠ SỞ LÀM CHỨNG / ƯỚC NHỎ</span>
+              <div id="metric-witness" class="metric-value">—</div>
+            </div>
+            <div class="metric-item">
+              <span class="metric-label">XÁC SUẤT SAI TỐI ĐA</span>
+              <div id="metric-error-bound" class="metric-value">—</div>
+            </div>
+          </div>
+
+          <label>THAM SỐ LẺ d (trong n − 1 = 2ˢ · d)</label>
+          <div id="metric-d" class="value-box">—</div>
+        </section>
+
+        <section class="card full-span">
+          <div class="card-title">
+            <span class="step">03</span>
+            <div>
+              <h3>Chi tiết từng vòng Miller-Rabin</h3>
+              <p>Hiển thị cơ sở ngẫu nhiên a, giá trị aᵈ mod n và trạng thái kết luận của từng vòng</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="rounds-table" id="rounds-table">
+              <thead>
+                <tr>
+                  <th>Vòng</th>
+                  <th>Cơ sở ngẫu nhiên a</th>
+                  <th>Giá trị ban đầu aᵈ mod n</th>
+                  <th>Kết quả vòng</th>
+                </tr>
+              </thead>
+              <tbody id="rounds-body">
+                <tr><td colspan="4" class="empty-cell">Chưa có dữ liệu kiểm tra.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>RSA LAB <span class="brand-muted">/ FR-02 PRIMALITY TEST</span></span>
+    <span>THUẬT TOÁN TỰ CÀI ĐẶT · MILLER-RABIN &amp; MOD_POW</span>
+  </footer>
+
+  <script src="static/primality.js"></script>
+</body>
+</html>

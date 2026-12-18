@@ -1,41 +1,20 @@
 """Lõi RSA và các hàm tương thích cho ứng dụng demo."""
 
 # Giữ tương thích các đường import cũ, chỉ có một bản cài đặt.
+from modules.math_utils import extended_gcd, gcd, mod_inverse, modular_inverse
 from modules.modular_arithmetic import mod_pow
-from modules.prime_generation import (
-    generate_prime_optimized,
-    is_probable_prime_optimized,
+from modules.primality_test import (
+    is_probable_prime as _is_probable_prime,
+    miller_rabin_detailed,
 )
+from modules.prime_generation import generate_prime_optimized
 from modules.rsa_crypto import encrypt_text, decrypt_text
 from modules.rsa_keygen import benchmark_keygen, generate_rsa_keypair, validate_rsa_keypair
 
 
-def gcd(a, b):
-    """Nhiệm vụ: tính ước chung lớn nhất; dùng để kiểm tra e và phi(n) nguyên tố cùng nhau."""
-    while b:
-        a, b = b, a % b
-    return abs(a)
-
-
-def extended_gcd(a, b):
-    """Nhiệm vụ: tìm hệ số Bézout x, y để hỗ trợ tính nghịch đảo modulo."""
-    if b == 0:
-        return a, 1, 0
-    g, x1, y1 = extended_gcd(b, a % b)
-    return g, y1, x1 - (a // b) * y1
-
-
-def modular_inverse(a, modulus):
-    """Nhiệm vụ: tìm a⁻¹ mod modulus bằng Euclid mở rộng để tính số mũ bí mật d."""
-    g, x, _ = extended_gcd(a, modulus)
-    if g != 1:
-        raise ValueError("Không tồn tại nghịch đảo modulo.")
-    return x % modulus
-
-
 def is_probable_prime(number, rounds=32):
-    """Nhiệm vụ: giữ API cũ và dùng bộ kiểm tra Miller–Rabin tối ưu."""
-    return is_probable_prime_optimized(number, rounds, pow_function=mod_pow)
+    """Nhiệm vụ: giữ API cũ (rounds=32) và dùng bộ kiểm tra Miller–Rabin của TV2."""
+    return _is_probable_prime(number, k=rounds, pow_function=mod_pow)
 
 
 def generate_prime(bit_length):
