@@ -2,6 +2,7 @@
 
 import secrets
 
+from .prime_sieve import find_small_prime_divisor
 from .primality_test import is_probable_prime
 
 
@@ -19,8 +20,11 @@ def generate_prime_optimized_with_stats(bit_length, rounds=32):
         candidate |= (1 << (bit_length - 1)) | 1
         # Đếm mọi ứng viên đã được tạo, kể cả ứng viên bị sàng loại ngay.
         candidate_count += 1
-        # Dùng bộ kiểm tra nguyên tố dùng chung của Hoán, với sàng số nhỏ được bật.
-        if is_probable_prime(candidate, k=rounds, use_small_primes=True):
+        # Hàm find_small_prime_divisor thuộc bước sàng TV1; loại ứng viên trước Miller–Rabin.
+        if find_small_prime_divisor(candidate) is not None:
+            continue
+        # Gọi Miller–Rabin dùng chung của Hoán; tắt sàng ở đây để không kiểm tra lặp lần hai.
+        if is_probable_prime(candidate, k=rounds, use_small_primes=False):
             return candidate, candidate_count
 
 

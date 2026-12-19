@@ -9,13 +9,7 @@ import secrets
 import time
 
 from .modular_arithmetic import mod_pow
-
-# Danh sách các số nguyên tố lẻ nhỏ đến 97 (đồng bộ với bộ lọc của TV1).
-# Giúp loại nhanh phần lớn hợp số trước khi chạy Miller-Rabin.
-SMALL_PRIMES = (
-    3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41,
-    43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97,
-)
+from .prime_sieve import SMALL_PRIMES, find_small_prime_divisor
 
 
 def _validate_inputs(n, k):
@@ -122,11 +116,10 @@ def is_probable_prime(n, k=40, use_small_primes=True, pow_function=mod_pow):
         return False
 
     if use_small_primes:
-        for prime in SMALL_PRIMES:
-            if n == prime:
-                return True
-            if n % prime == 0:
-                return False
+        if n in SMALL_PRIMES:
+            return True
+        if find_small_prime_divisor(n) is not None:
+            return False
 
     s, d = decompose_n_minus_1(n)
     for _ in range(k):
@@ -215,20 +208,20 @@ def miller_rabin_detailed(n, k=40, use_small_primes=True, pow_function=mod_pow):
         )
 
     if use_small_primes:
-        for prime in SMALL_PRIMES:
-            if n == prime:
-                return _build_response(
-                    True,
-                    "có khả năng là số nguyên tố",
-                    f"n = {n} thuộc danh sách số nguyên tố nhỏ đã biết.",
-                )
-            if n % prime == 0:
-                return _build_response(
-                    False,
-                    "hợp số",
-                    f"n chia hết cho số nguyên tố nhỏ {prime}.",
-                    small_divisor=prime,
-                )
+        if n in SMALL_PRIMES:
+            return _build_response(
+                True,
+                "có khả năng là số nguyên tố",
+                f"n = {n} thuộc danh sách số nguyên tố nhỏ đã biết.",
+            )
+        small_divisor = find_small_prime_divisor(n)
+        if small_divisor is not None:
+            return _build_response(
+                False,
+                "hợp số",
+                f"n chia hết cho số nguyên tố nhỏ {small_divisor}.",
+                small_divisor=small_divisor,
+            )
 
     s, d = decompose_n_minus_1(n)
     rounds_log = []

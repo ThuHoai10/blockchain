@@ -6,7 +6,8 @@ import statistics
 import time
 
 from modules.prime_generation import generate_prime_optimized_with_stats
-from modules.primality_test import SMALL_PRIMES, is_probable_prime
+from modules.prime_sieve import find_small_prime_divisor
+from modules.primality_test import is_probable_prime
 from tests.reference_prime import generate_prime_reference_with_stats
 
 
@@ -59,8 +60,7 @@ def run_exp4_small_prime_sieve():
         candidates = _make_odd_random_candidates(bits, batch_size, seed=5000 + bits)
 
         filtered_count = sum(
-            1 for candidate in candidates
-            if any(candidate % prime == 0 and candidate != prime for prime in SMALL_PRIMES)
+            1 for candidate in candidates if find_small_prime_divisor(candidate) is not None
         )
         filtered_pct = round(100.0 * filtered_count / batch_size, 2)
 

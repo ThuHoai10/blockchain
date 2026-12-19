@@ -16,7 +16,7 @@ Mở http://127.0.0.1:8000 trên trình duyệt. Dừng bằng `Ctrl+C`.
 
 ## Thuật toán tự cài đặt
 
-- Module `modules/prime_generation.py` là bộ sinh duy nhất được tích hợp ứng dụng; module này gọi bộ kiểm tra dùng chung trong `modules/primality_test.py`, nơi lọc các ước nguyên tố nhỏ đến 97 trước Miller–Rabin.
+- Module `modules/prime_generation.py` sinh ứng viên và gọi bộ lọc dùng chung trong `modules/prime_sieve.py`; ứng viên qua sàng được gửi đến `modules/primality_test.py` để chạy Miller–Rabin.
 - Lũy thừa modulo bằng bình phương và nhân.
 - Euclid và Euclid mở rộng; nghịch đảo modulo.
 - Sinh hai số nguyên tố p, q, rồi tính n = pq, φ(n) = (p−1)(q−1), e = 65537 và d = e⁻¹ mod φ(n).
@@ -27,6 +27,8 @@ Mở http://127.0.0.1:8000 trên trình duyệt. Dừng bằng `Ctrl+C`.
 ## Tối ưu và đo hiệu năng sinh số nguyên tố
 
 - Website gọi `rsa_core.generate_prime()`, hàm này chuyển thẳng tới bộ sinh tối ưu trong `modules/prime_generation.py`.
+- `modules/prime_sieve.py` chứa danh sách số nguyên tố nhỏ và hàm tìm ước nhỏ do phần sinh số phụ trách; cả bộ sinh và checker đều dùng chung, không chép danh sách.
+- `modules/primality_test.py` cung cấp Miller–Rabin; bộ sinh gọi checker này sau khi ứng viên qua bước sàng.
 - Bản cơ bản được lưu riêng ở `tests/reference_prime.py`, chỉ dùng làm đối chứng; server không import bản này.
 - Benchmark chạy ngoại tuyến, không thêm chức năng đo đạc vào website. `benchmarks/benchmark_prime_generation.py` so sánh thời gian và số ứng viên; thí nghiệm sàng số nhỏ dùng cùng tập đầu vào để đo bật/tắt bộ lọc.
 - `benchmarks/benchmark_primality.py` gọi thí nghiệm sàng dùng chung để tổng hợp các kết quả thực nghiệm.
@@ -42,7 +44,6 @@ Thay `--bits` và `--runs` để đo cấu hình khác. Khi đưa số liệu v�
 ## Phần TV4 — Dương Văn Hưng
 
 - `modules/modular_arithmetic.py`: `mod_pow`, bình phương và nhân; thời gian O(log exponent), giảm modulo mỗi bước.
-- `modules/primality_test.py`: Miller–Rabin dùng chung cho API kiểm tra số nguyên tố và bộ sinh RSA.
 - `modules/rsa_crypto.py`: `encrypt_text` và `decrypt_text`, RSA theo byte UTF-8.
 - `rsa_core.py` tiếp tục cung cấp các import cũ; Miller–Rabin và RSA dùng chung `mod_pow`.
 - Khóa là dictionary chứa `n`, `e` hoặc `d` dạng chuỗi số thập phân. Bản mã là danh sách chuỗi số thập phân, mỗi số trong `[0, n)`. Giải mã cũng nhận phần tử số nguyên.
