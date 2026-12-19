@@ -20,10 +20,12 @@ class OptimizedPrimeGenerationTests(unittest.TestCase):
         self.assertTrue(is_probable_prime(prime, k=32))
         self.assertEqual(mocked_randbits.call_count, 2)
 
-    # Hàm test_rejects_bit_length_below_minimum: kiểm tra độ dài bit dưới 16 bị từ chối.
-    def test_rejects_bit_length_below_minimum(self):
-        with self.assertRaises(ValueError):
-            generate_prime_optimized_with_stats(8, rounds=32)
+    # Hàm test_rejects_bit_lengths_below_minimum: kiểm tra các độ dài bit nhỏ hơn 16 bị từ chối.
+    def test_rejects_bit_lengths_below_minimum(self):
+        for bit_length in (8, 12, 15):
+            with self.subTest(bit_length=bit_length):
+                with self.assertRaises(ValueError):
+                    generate_prime_optimized_with_stats(bit_length, rounds=32)
 
     # Hàm test_rejects_invalid_rounds: kiểm tra số vòng Miller-Rabin không hợp lệ bị từ chối.
     def test_rejects_invalid_rounds(self):
@@ -32,12 +34,17 @@ class OptimizedPrimeGenerationTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     generate_prime_optimized_with_stats(16, rounds=rounds)
 
-    # Hàm test_rejects_invalid_bit_length_types: kiểm tra kiểu độ dài bit không phải số nguyên hợp lệ.
-    def test_rejects_invalid_bit_length_types(self):
-        for bit_length in (True, 16.5, "16", None):
+    # Hàm test_rejects_invalid_bit_length_types_and_text: kiểm tra chữ, chuỗi rỗng và kiểu sai.
+    def test_rejects_invalid_bit_length_types_and_text(self):
+        for bit_length in (True, 16.5, "16", "abc", "", "   ", None):
             with self.subTest(bit_length=bit_length):
                 with self.assertRaises(ValueError):
                     generate_prime_optimized_with_stats(bit_length, rounds=32)
+
+    # Hàm test_rejects_missing_bit_length_argument: kiểm tra thiếu tham số bắt buộc bị Python từ chối.
+    def test_rejects_missing_bit_length_argument(self):
+        with self.assertRaises(TypeError):
+            generate_prime_optimized_with_stats()
 
 
 if __name__ == "__main__":
